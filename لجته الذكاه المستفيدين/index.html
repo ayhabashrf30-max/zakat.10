@@ -4,15 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>منظومة إدارة لجنة زكاة الكوم الطويل</title>
-    <!-- استدعاء خط Cairo الاحترافي -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <!-- استدعاء أيقونات FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
         :root {
-            --primary-color: #005a36; /* أخضر الشعار */
-            --secondary-color: #d4a017; /* ذهبي الشعار */
+            --primary-color: #005a36;
+            --secondary-color: #d4a017;
             --bg-color: #f4f7f6;
             --card-bg: #ffffff;
             --text-dark: #333333;
@@ -20,18 +18,20 @@
             --border-color: #ddd;
             --danger: #dc3545;
             --success: #28a745;
+            --info: #0d6efd;
+            --warning: #ffc107;
             --border-radius: 12px;
             --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --transition: 0.25s ease;
         }
 
-        /* متغيرات الوضع الليلي */
         body.dark-mode {
             --bg-color: #121212;
             --card-bg: #1e1e1e;
-            --text-dark: #f4f7f6;
-            --text-light: #aaaaaa;
+            --text-dark: #f0f0f0;
+            --text-light: #bbbbbb;
             --border-color: #333333;
-            --shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
         }
 
         * {
@@ -44,14 +44,16 @@
         body {
             background-color: var(--bg-color);
             color: var(--text-dark);
-            padding-bottom: 30px;
-            transition: background-color 0.3s, color 0.3s;
+            padding-bottom: 40px;
+            transition: background-color var(--transition), color var(--transition);
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* 1. Header */
+        /* ========== HEADER ========== */
         header {
             background-color: var(--card-bg);
-            padding: 15px 5%;
+            padding: 10px 4%;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -60,154 +62,218 @@
             top: 0;
             z-index: 100;
             border-bottom: 3px solid var(--secondary-color);
-            transition: background-color 0.3s;
+            transition: background-color var(--transition);
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .logo-container {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
+            flex-shrink: 0;
         }
 
         .logo-img {
-            width: 70px;
-            height: 70px;
+            width: 55px;
+            height: 55px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid var(--primary-color);
             cursor: pointer;
-            transition: transform 0.3s;
+            transition: transform var(--transition);
+            flex-shrink: 0;
         }
-
         .logo-img:hover {
-            transform: scale(1.05);
+            transform: scale(1.06);
         }
 
         .header-title h1 {
-            font-size: 1.5rem;
+            font-size: 1.2rem;
             color: var(--primary-color);
             font-weight: 800;
+            line-height: 1.3;
         }
-
         .header-title p {
-            font-size: 0.95rem;
+            font-size: 0.78rem;
             color: var(--text-light);
             font-weight: 600;
+            line-height: 1.3;
         }
-
         .date-span {
             display: block;
             color: var(--secondary-color);
-            font-size: 0.85rem;
-            margin-top: 3px;
+            font-size: 0.75rem;
+            margin-top: 2px;
+            font-weight: 600;
         }
 
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-shrink: 0;
+        }
         .header-actions button {
-            background: none;
-            border: none;
-            font-size: 1.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            font-size: 1.2rem;
             color: var(--text-dark);
             cursor: pointer;
-            transition: color 0.3s;
+            transition: all var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-
         .header-actions button:hover {
             color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            background: rgba(212, 160, 23, 0.06);
         }
 
-        /* 2. Analytics Dashboard */
+        /* ========== DASHBOARD ========== */
         .dashboard {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            padding: 30px 5%;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            padding: 22px 4%;
         }
 
         .stat-card {
             background: var(--card-bg);
-            padding: 20px;
+            padding: 16px 18px;
             border-radius: var(--border-radius);
             box-shadow: var(--shadow);
             display: flex;
             align-items: center;
-            gap: 15px;
-            border-right: 5px solid var(--primary-color);
-            transition: transform 0.3s, background-color 0.3s;
+            gap: 12px;
+            border-right: 4px solid var(--primary-color);
+            transition: transform var(--transition), background-color var(--transition);
+            cursor: default;
         }
-
         .stat-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
         }
-
         .stat-icon {
-            font-size: 2.5rem;
+            font-size: 2rem;
             color: var(--secondary-color);
+            flex-shrink: 0;
         }
-
         .stat-info h3 {
-            font-size: 1.8rem;
+            font-size: 1.5rem;
             color: var(--primary-color);
+            font-weight: 800;
+            line-height: 1.2;
         }
-
         .stat-info p {
-            font-size: 0.9rem;
+            font-size: 0.78rem;
             font-weight: 600;
             color: var(--text-light);
+            line-height: 1.3;
         }
 
-        /* 3. Data Entry Panel */
+        /* ========== CONTAINER ========== */
         .container {
-            padding: 0 5%;
-            margin-bottom: 30px;
+            padding: 0 4%;
+            margin-bottom: 24px;
         }
 
         .form-panel {
             background: var(--card-bg);
-            padding: 30px;
+            padding: 22px 20px;
             border-radius: var(--border-radius);
             box-shadow: var(--shadow);
-            transition: background-color 0.3s;
+            transition: background-color var(--transition);
         }
-
         .section-title {
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             color: var(--primary-color);
             border-bottom: 2px solid var(--border-color);
-            padding-bottom: 10px;
+            padding-bottom: 8px;
             font-weight: 700;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-
         .form-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
         }
-
         .input-group {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 5px;
         }
-
         .input-group label {
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.82rem;
             color: var(--text-dark);
         }
-
-        .input-group input, .input-group select {
-            padding: 12px;
+        .input-group input,
+        .input-group select {
+            padding: 10px 12px;
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             background-color: var(--bg-color);
             color: var(--text-dark);
             outline: none;
-            transition: border-color 0.3s, background-color 0.3s, color 0.3s;
+            transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+        }
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 90, 54, 0.08);
         }
 
-        .input-group input:focus, .input-group select:focus {
-            border-color: var(--primary-color);
+        /* Checkbox group for support types */
+        .checkbox-group-full {
+            grid-column: 1 / -1;
+            background: var(--bg-color);
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px dashed var(--border-color);
+        }
+        .checkbox-group-full>label {
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: block;
+            color: var(--primary-color);
+            font-size: 0.85rem;
+        }
+        .checkbox-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-dark);
+            user-select: none;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: background var(--transition);
+            white-space: nowrap;
+        }
+        .checkbox-item:hover {
+            background: rgba(0, 90, 54, 0.05);
+        }
+        .checkbox-item input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+            flex-shrink: 0;
         }
 
         .btn-submit {
@@ -215,126 +281,299 @@
             background: linear-gradient(135deg, var(--primary-color), #003d24);
             color: white;
             border: none;
-            padding: 15px;
-            font-size: 1.1rem;
+            padding: 13px;
+            font-size: 1rem;
             font-weight: 700;
             border-radius: 8px;
             cursor: pointer;
-            transition: background 0.3s, transform 0.2s;
+            transition: all var(--transition);
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 10px;
-            margin-top: 10px;
+            gap: 8px;
+            margin-top: 6px;
+            letter-spacing: 0.3px;
         }
-
         .btn-submit:hover {
-            transform: scale(1.02);
-            box-shadow: 0 5px 15px rgba(0, 90, 54, 0.4);
+            transform: scale(1.015);
+            box-shadow: 0 6px 20px rgba(0, 90, 54, 0.35);
+        }
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
         }
 
-        /* 4. Search & Filters */
+        /* ========== CONTROLS PANEL ========== */
         .controls-panel {
             display: flex;
-            gap: 15px;
-            margin-bottom: 20px;
+            gap: 10px;
+            margin-bottom: 16px;
             flex-wrap: wrap;
+            align-items: center;
         }
-
         .search-box {
             flex: 2;
+            min-width: 180px;
             position: relative;
         }
-
         .search-box input {
             width: 100%;
-            padding: 12px 40px 12px 12px;
+            padding: 10px 38px 10px 12px;
             border: 1px solid var(--border-color);
             background-color: var(--card-bg);
             color: var(--text-dark);
             border-radius: 8px;
-            font-size: 1rem;
-            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+            font-size: 0.9rem;
+            transition: all var(--transition);
         }
-
         .search-box i {
             position: absolute;
-            right: 15px;
+            right: 13px;
             top: 50%;
             transform: translateY(-50%);
             color: var(--text-light);
+            pointer-events: none;
         }
-
         .filter-box {
             flex: 1;
-            min-width: 200px;
+            min-width: 160px;
         }
-
         .filter-box select {
             width: 100%;
-            padding: 12px;
+            padding: 10px 12px;
             border: 1px solid var(--border-color);
             background-color: var(--card-bg);
             color: var(--text-dark);
             border-radius: 8px;
-            transition: background-color 0.3s, color 0.3s;
+            font-size: 0.85rem;
+            transition: all var(--transition);
         }
 
-        /* 5. Smart Database Table */
+        /* Export buttons */
+        .export-btns {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+        .btn-export {
+            padding: 9px 14px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-dark);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            font-family: 'Cairo', sans-serif;
+        }
+        .btn-export:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            background: rgba(0, 90, 54, 0.04);
+        }
+        .btn-export i {
+            font-size: 0.9rem;
+        }
+        .btn-export.pdf-btn:hover {
+            border-color: #dc3545;
+            color: #dc3545;
+            background: rgba(220, 53, 69, 0.04);
+        }
+        .btn-export.excel-btn:hover {
+            border-color: #198754;
+            color: #198754;
+            background: rgba(25, 135, 84, 0.04);
+        }
+        .btn-export.word-btn:hover {
+            border-color: #0d6efd;
+            color: #0d6efd;
+            background: rgba(13, 110, 253, 0.04);
+        }
+
+        /* ========== TABLE ========== */
         .table-container {
             background: var(--card-bg);
             border-radius: var(--border-radius);
             box-shadow: var(--shadow);
             overflow-x: auto;
-            transition: background-color 0.3s;
+            transition: background-color var(--transition);
+            -webkit-overflow-scrolling: touch;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
             text-align: right;
+            min-width: 750px;
+            font-size: 0.85rem;
         }
-
-        th, td {
-            padding: 15px;
+        th,
+        td {
+            padding: 11px 12px;
             border-bottom: 1px solid var(--border-color);
             color: var(--text-dark);
+            vertical-align: middle;
         }
-
         th {
             background-color: var(--primary-color);
             color: white;
+            font-weight: 700;
+            white-space: nowrap;
+            font-size: 0.8rem;
+            letter-spacing: 0.3px;
+            position: sticky;
+            top: 0;
+        }
+        tr {
+            transition: background-color var(--transition);
+        }
+        tr:hover {
+            background-color: rgba(0, 0, 0, 0.025);
+        }
+        body.dark-mode tr:hover {
+            background-color: rgba(255, 255, 255, 0.04);
+        }
+        tr.row-delivered {
+            background-color: rgba(40, 167, 69, 0.07);
+        }
+        body.dark-mode tr.row-delivered {
+            background-color: rgba(40, 167, 69, 0.12);
+        }
+
+        /* Support badges */
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
             font-weight: 600;
             white-space: nowrap;
+            letter-spacing: 0.2px;
+        }
+        .badge-food {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .badge-medical {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        .badge-orphan {
+            background: #fce4ec;
+            color: #880e4f;
+        }
+        .badge-cash {
+            background: #d4edda;
+            color: #155724;
+        }
+        .badge-water {
+            background: #e0f0ff;
+            color: #004085;
+        }
+        .badge-other {
+            background: #e8daef;
+            color: #4a235a;
+        }
+        .badge-sponsored {
+            background: #ffe0b2;
+            color: #5d3a00;
         }
 
-        tr:hover {
-            background-color: rgba(0, 0, 0, 0.02);
-        }
-
-        body.dark-mode tr:hover {
-            background-color: rgba(255, 255, 255, 0.05);
-        }
-
+        /* Action buttons */
         .action-btns {
             display: flex;
-            gap: 15px;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
         }
-
         .btn-icon {
             border: none;
             background: none;
             cursor: pointer;
-            font-size: 1.2rem;
-            transition: transform 0.3s, color 0.3s;
+            font-size: 1.1rem;
+            transition: all var(--transition);
+            padding: 6px 8px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            color: var(--text-dark);
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 0.78rem;
+        }
+        .btn-icon:hover {
+            transform: scale(1.08);
+        }
+        .btn-deliver {
+            color: var(--success);
+            border: 1px solid var(--success);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            transition: all var(--transition);
+            background: transparent;
+            white-space: nowrap;
+        }
+        .btn-deliver:hover {
+            background: var(--success);
+            color: #fff;
+            transform: scale(1.04);
+        }
+        .btn-deliver.is-delivered {
+            background: var(--success);
+            color: #fff;
+            border-color: var(--success);
+        }
+        .btn-deliver.is-delivered:hover {
+            background: #218838;
+            border-color: #1e7e34;
+        }
+        .btn-deliver:disabled {
+            opacity: 0.6;
+            cursor: wait;
+            transform: none !important;
+        }
+        .delivery-date {
+            display: block;
+            font-size: 0.65rem;
+            color: var(--success);
+            font-weight: 500;
+            margin-top: 2px;
+            white-space: nowrap;
+        }
+        .btn-delete {
+            color: var(--danger);
+        }
+        .btn-delete:hover {
+            background: rgba(220, 53, 69, 0.08);
+            border-radius: 6px;
+        }
+        .btn-edit {
+            color: var(--secondary-color);
+        }
+        .btn-edit:hover {
+            background: rgba(212, 160, 23, 0.08);
+            border-radius: 6px;
         }
 
-        .btn-icon:hover { transform: scale(1.2); }
-        .btn-delete { color: var(--danger); }
-        .btn-edit { color: var(--secondary-color); }
-        .btn-check { color: var(--success); font-size: 1.4rem; }
-
-        /* Image Modal (عرض الصورة بالحجم الكامل) */
+        /* ========== MODALS ========== */
         .modal {
             display: none;
             position: fixed;
@@ -343,41 +582,290 @@
             top: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.85);
+            background-color: rgba(0, 0, 0, 0.8);
             justify-content: center;
             align-items: center;
-            backdrop-filter: blur(5px);
+            backdrop-filter: blur(4px);
+            animation: fadeIn 0.25s ease;
         }
-
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
         .modal-content {
             max-width: 90%;
             max-height: 90%;
             border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
             animation: zoomIn 0.3s ease;
         }
-
         @keyframes zoomIn {
-            from { transform: scale(0.8); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
         }
-
         .close-modal {
             position: absolute;
-            top: 20px;
-            right: 40px;
+            top: 16px;
+            right: 32px;
             color: #fff;
-            font-size: 40px;
+            font-size: 38px;
             font-weight: bold;
             cursor: pointer;
-            transition: color 0.3s;
+            transition: color var(--transition);
+            z-index: 1001;
+        }
+        .close-modal:hover {
+            color: var(--secondary-color);
         }
 
-        .close-modal:hover { color: var(--secondary-color); }
+        /* Edit Modal */
+        .edit-modal-overlay {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(3px);
+            animation: fadeIn 0.25s ease;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        .edit-modal-content {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px 18px;
+            width: 100%;
+            max-width: 650px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            animation: slideUp 0.3s ease;
+            position: relative;
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .close-edit-modal {
+            position: sticky;
+            top: 0;
+            float: left;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color var(--transition);
+            z-index: 10;
+            background: var(--card-bg);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .close-edit-modal:hover {
+            color: var(--danger);
+        }
+        .edit-modal-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 14px;
+            font-size: 1.1rem;
+            padding-right: 4px;
+        }
+        .edit-modal-content .form-grid {
+            gap: 10px;
+        }
+        .edit-modal-content .btn-submit {
+            padding: 11px;
+            font-size: 0.95rem;
+        }
 
-        /* Mobile Responsive Table */
+        /* ========== PRINT STYLES ========== */
+        @media print {
+            body {
+                background: #fff !important;
+                color: #000 !important;
+                font-size: 12px;
+            }
+            header,
+            .dashboard,
+            .form-panel,
+            .controls-panel,
+            .export-btns,
+            .action-btns,
+            .btn-icon,
+            .btn-deliver,
+            .btn-submit,
+            .header-actions,
+            #imageModal,
+            .edit-modal-overlay,
+            .modal {
+                display: none !important;
+            }
+            .table-container {
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                overflow: visible !important;
+                background: #fff !important;
+            }
+            table {
+                min-width: auto !important;
+                font-size: 11px !important;
+                border: 1px solid #000 !important;
+            }
+            th {
+                background: #005a36 !important;
+                color: #fff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            th,
+            td {
+                padding: 6px 8px !important;
+                border: 1px solid #ccc !important;
+                color: #000 !important;
+            }
+            .badge {
+                border: 1px solid #999 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .delivery-date {
+                color: #000 !important;
+            }
+            .container {
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            @page {
+                margin: 1cm;
+                size: A4 landscape;
+            }
+        }
+
+        /* ========== RESPONSIVE ========== */
         @media (max-width: 768px) {
-            table, thead, tbody, th, td, tr {
+            header {
+                padding: 8px 3%;
+                gap: 6px;
+            }
+            .logo-img {
+                width: 42px;
+                height: 42px;
+            }
+            .header-title h1 {
+                font-size: 1rem;
+            }
+            .header-title p {
+                font-size: 0.7rem;
+            }
+            .date-span {
+                font-size: 0.68rem;
+            }
+            .header-actions button {
+                width: 34px;
+                height: 34px;
+                font-size: 1rem;
+            }
+
+            .dashboard {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                padding: 14px 3%;
+            }
+            .stat-card {
+                padding: 12px 14px;
+                gap: 8px;
+                border-radius: 10px;
+            }
+            .stat-icon {
+                font-size: 1.5rem;
+            }
+            .stat-info h3 {
+                font-size: 1.2rem;
+            }
+            .stat-info p {
+                font-size: 0.7rem;
+            }
+
+            .container {
+                padding: 0 3%;
+                margin-bottom: 16px;
+            }
+            .form-panel {
+                padding: 16px 12px;
+                border-radius: 10px;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .checkbox-list {
+                gap: 6px 10px;
+            }
+            .checkbox-item {
+                font-size: 0.78rem;
+                padding: 3px 6px;
+            }
+            .btn-submit {
+                font-size: 0.9rem;
+                padding: 11px;
+            }
+
+            .controls-panel {
+                gap: 8px;
+            }
+            .search-box {
+                flex: 1 1 100%;
+                min-width: auto;
+            }
+            .filter-box {
+                flex: 1 1 45%;
+                min-width: 120px;
+            }
+            .export-btns {
+                flex: 1 1 100%;
+                justify-content: flex-start;
+                gap: 4px;
+            }
+            .btn-export {
+                font-size: 0.72rem;
+                padding: 7px 10px;
+                gap: 4px;
+            }
+
+            /* Mobile table → cards */
+            .table-container {
+                border-radius: 10px;
+            }
+            table,
+            thead,
+            tbody,
+            th,
+            td,
+            tr {
                 display: block;
             }
             thead tr {
@@ -387,102 +875,228 @@
             }
             tr {
                 border: 1px solid var(--border-color);
-                margin-bottom: 15px;
-                border-radius: 8px;
-                padding: 10px;
+                margin-bottom: 12px;
+                border-radius: 10px;
+                padding: 10px 12px;
                 background: var(--card-bg);
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
             }
             td {
                 border: none;
                 position: relative;
-                padding-right: 50%;
+                padding: 7px 8px 7px 8px;
                 text-align: left;
                 border-bottom: 1px solid var(--border-color);
+                font-size: 0.8rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px;
+                flex-wrap: wrap;
             }
             td:last-child {
                 border-bottom: none;
                 text-align: center;
-                padding-right: 0;
+                justify-content: center;
             }
             td:before {
-                position: absolute;
-                right: 10px;
-                width: 45%;
-                padding-right: 10px;
-                white-space: nowrap;
-                font-weight: bold;
-                text-align: right;
                 content: attr(data-label);
+                font-weight: 700;
+                text-align: right;
+                color: var(--primary-color);
+                font-size: 0.72rem;
+                flex-shrink: 0;
+                min-width: 70px;
             }
             .action-btns {
                 justify-content: center;
-                margin-top: 10px;
+                margin-top: 4px;
+                gap: 8px;
+            }
+            .btn-deliver {
+                font-size: 0.72rem;
+                padding: 3px 10px;
+            }
+            .delivery-date {
+                font-size: 0.62rem;
+            }
+            .badge {
+                font-size: 0.65rem;
+                padding: 2px 7px;
+            }
+
+            .edit-modal-content {
+                max-width: 95%;
+                padding: 14px 10px;
+                max-height: 90vh;
+                border-radius: 10px;
+            }
+            .edit-modal-content h2 {
+                font-size: 1rem;
+            }
+            .close-edit-modal {
+                font-size: 24px;
+                width: 30px;
+                height: 30px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .dashboard {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+                padding: 10px 2%;
+            }
+            .stat-card {
+                padding: 10px;
+                gap: 6px;
+            }
+            .stat-icon {
+                font-size: 1.3rem;
+            }
+            .stat-info h3 {
+                font-size: 1.1rem;
+            }
+            .stat-info p {
+                font-size: 0.65rem;
+            }
+            .checkbox-item {
+                font-size: 0.72rem;
+            }
+            td {
+                font-size: 0.73rem;
+                padding: 5px 6px;
+            }
+            td:before {
+                font-size: 0.68rem;
+                min-width: 55px;
+            }
+            .btn-export {
+                font-size: 0.68rem;
+                padding: 6px 8px;
+            }
+            .btn-deliver {
+                font-size: 0.7rem;
+                padding: 3px 8px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- 1. Header -->
+    <!-- ==================== HEADER ==================== -->
     <header>
         <div class="logo-container">
             <img src="1.jpg" alt="شعار لجنة زكاة الكوم الطويل" class="logo-img" id="logoImage" title="اضغط لتكبير الشعار">
             <div class="header-title">
                 <h1>لجنة زكاة الكوم الطويل</h1>
-                <p>لوحة التحكم الذكية لإدارة الحالات المستفيدة <span id="currentDate" class="date-span"></span></p>
+                <p>لوحة التحكم الذكية <span id="currentDate" class="date-span"></span></p>
             </div>
         </div>
         <div class="header-actions">
             <button id="darkModeToggle" title="تبديل الوضع الليلي"><i class="fas fa-moon"></i></button>
+            <button id="refreshBtn" title="تحديث البيانات"><i class="fas fa-sync-alt"></i></button>
         </div>
     </header>
 
-    <!-- Modal لعرض الصورة مكبرة -->
+    <!-- ==================== IMAGE MODAL ==================== -->
     <div id="imageModal" class="modal">
         <span class="close-modal">&times;</span>
-        <img class="modal-content" id="expandedImg">
+        <img class="modal-content" id="expandedImg" alt="صورة مكبرة">
     </div>
 
-    <!-- 2. Analytics Dashboard -->
+    <!-- ==================== EDIT MODAL ==================== -->
+    <div id="editModal" class="edit-modal-overlay">
+        <div class="edit-modal-content">
+            <span class="close-edit-modal" id="closeEditModalBtn">&times;</span>
+            <h2><i class="fas fa-edit"></i> تعديل بيانات الحالة</h2>
+            <form id="editForm" class="form-grid">
+                <input type="hidden" id="editCaseId">
+                <div class="input-group">
+                    <label>الاسم الرباعي الكامل</label>
+                    <input type="text" id="editFullName" required placeholder="أدخل الاسم">
+                </div>
+                <div class="input-group">
+                    <label>الرقم القومي (14 رقم)</label>
+                    <input type="text" id="editNationalId" required pattern="[0-9]{14}" maxlength="14" placeholder="مثال: 29010101234567">
+                </div>
+                <div class="input-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" id="editPhone" required placeholder="010...">
+                </div>
+                <div class="input-group">
+                    <label>عدد الأطفال</label>
+                    <input type="number" id="editChildrenCount" min="0" value="0" required>
+                </div>
+                <div class="input-group">
+                    <label>الحالة الاجتماعية</label>
+                    <select id="editSocialStatus" required>
+                        <option value="أرملة">أرملة</option>
+                        <option value="مطلقة">مطلقة</option>
+                        <option value="متزوج/ة">متزوج/ة</option>
+                        <option value="كبير في السن">كبير في السن</option>
+                        <option value="عاطل عن العمل">عاطل عن العمل</option>
+                    </select>
+                </div>
+                <div class="checkbox-group-full">
+                    <label>نوع الدعم المستحق (يمكن اختيار أكثر من نوع)</label>
+                    <div class="checkbox-list" id="editCheckboxList">
+                        <label class="checkbox-item"><input type="checkbox" class="edit-support-checkbox" value="كرتونة بنك الطعام"> كرتونة بنك الطعام</label>
+                        <label class="checkbox-item"><input type="checkbox" class="edit-support-checkbox" value="علاج شهري"> علاج شهري</label>
+                        <label class="checkbox-item"><input type="checkbox" class="edit-support-checkbox" value="مكفول هيئة إغاثة"> مكفول هيئة إغاثة</label>
+                        <label class="checkbox-item"><input type="checkbox" class="edit-support-checkbox" value="كفالة نقدية"> كفالة نقدية</label>
+                        <label class="checkbox-item"><input type="checkbox" class="edit-support-checkbox" value="مساعدة زواج أيتام"> مساعدة زواج أيتام</label>
+                        <label class="checkbox-item"><input type="checkbox" class="edit-support-checkbox" value="وصلات مياه"> وصلات مياه</label>
+                        <label class="checkbox-item"><input type="checkbox" class="edit-support-checkbox" value="مساعدات أخرى"> مساعدات أخرى (مال - لحوم...)</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-save"></i> حفظ التعديلات
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== DASHBOARD ==================== -->
     <div class="dashboard">
         <div class="stat-card">
             <div class="stat-icon"><i class="fas fa-users"></i></div>
             <div class="stat-info">
                 <h3 id="totalCases">0</h3>
-                <p>إجمالي الحالات المسجلة</p>
+                <p>إجمالي الحالات</p>
             </div>
         </div>
         <div class="stat-card">
             <div class="stat-icon"><i class="fas fa-box-open"></i></div>
             <div class="stat-info">
                 <h3 id="totalBoxes">0</h3>
-                <p>كراتين الطعام المطلوبة</p>
+                <p>كراتين الطعام</p>
             </div>
         </div>
         <div class="stat-card">
             <div class="stat-icon"><i class="fas fa-pills"></i></div>
             <div class="stat-info">
                 <h3 id="totalMedical">0</h3>
-                <p>مستحقي الدعم العلاجي</p>
+                <p>مستحقي العلاج</p>
             </div>
         </div>
         <div class="stat-card">
             <div class="stat-icon"><i class="fas fa-child"></i></div>
             <div class="stat-info">
                 <h3 id="totalChildren">0</h3>
-                <p>إجمالي الأطفال والمكفولين</p>
+                <p>إجمالي الأطفال</p>
             </div>
         </div>
     </div>
 
-    <!-- 3. Data Entry Panel -->
+    <!-- ==================== ADD FORM ==================== -->
     <div class="container">
         <div class="form-panel">
             <h2 class="section-title"><i class="fas fa-user-plus"></i> تسجيل حالة جديدة</h2>
             <form id="addCaseForm" class="form-grid">
                 <div class="input-group">
                     <label>الاسم الرباعي الكامل</label>
-                    <input type="text" id="fullName" required placeholder="أدخل الاسم">
+                    <input type="text" id="fullName" required placeholder="أدخل الاسم الرباعي">
                 </div>
                 <div class="input-group">
                     <label>الرقم القومي (14 رقم)</label>
@@ -506,14 +1120,17 @@
                         <option value="عاطل عن العمل">عاطل عن العمل</option>
                     </select>
                 </div>
-                <div class="input-group">
-                    <label>نوع الدعم المستحق</label>
-                    <select id="supportType" required>
-                        <option value="كرتونة بنك الطعام">كرتونة بنك الطعام</option>
-                        <option value="علاج شهري">علاج شهري</option>
-                        <option value="مكفول هيئة إغاثة">مكفول هيئة إغاثة</option>
-                        <option value="كفالة نقدية">كفالة نقدية</option>
-                    </select>
+                <div class="checkbox-group-full">
+                    <label>نوع الدعم المستحق (يمكن اختيار أكثر من نوع)</label>
+                    <div class="checkbox-list">
+                        <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="كرتونة بنك الطعام"> كرتونة بنك الطعام</label>
+                        <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="علاج شهري"> علاج شهري</label>
+                        <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="مكفول هيئة إغاثة"> مكفول هيئة إغاثة</label>
+                        <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="كفالة نقدية"> كفالة نقدية</label>
+                        <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="مساعدة زواج أيتام"> مساعدة زواج أيتام</label>
+                        <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="وصلات مياه"> وصلات مياه</label>
+                        <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="مساعدات أخرى"> مساعدات أخرى (مال - لحوم...)</label>
+                    </div>
                 </div>
                 <button type="submit" class="btn-submit">
                     <i class="fas fa-save"></i> حفظ وتسجيل الحالة
@@ -522,7 +1139,7 @@
         </div>
     </div>
 
-    <!-- 4. Search & Table Area -->
+    <!-- ==================== SEARCH + FILTER + EXPORT ==================== -->
     <div class="container">
         <div class="controls-panel">
             <div class="search-box">
@@ -532,41 +1149,58 @@
             <div class="filter-box">
                 <select id="filterSupport">
                     <option value="الكل">عرض كل أنواع الدعم</option>
-                    <option value="كرتونة بنك الطعام">كرتونة بنك الطعام فقط</option>
-                    <option value="علاج شهري">علاج شهري فقط</option>
+                    <option value="كرتونة بنك الطعام">كرتونة بنك الطعام</option>
+                    <option value="علاج شهري">علاج شهري</option>
                     <option value="مكفول هيئة إغاثة">مكفول هيئة إغاثة</option>
                     <option value="كفالة نقدية">كفالة نقدية</option>
+                    <option value="مساعدة زواج أيتام">مساعدة زواج أيتام</option>
+                    <option value="وصلات مياه">وصلات مياه</option>
+                    <option value="مساعدات أخرى">مساعدات أخرى</option>
                 </select>
+            </div>
+            <div class="export-btns">
+                <button class="btn-export pdf-btn" onclick="exportPDF()" title="طباعة / حفظ PDF"><i class="fas fa-file-pdf"></i> PDF</button>
+                <button class="btn-export excel-btn" onclick="exportExcel()" title="تصدير Excel"><i class="fas fa-file-excel"></i> Excel</button>
+                <button class="btn-export word-btn" onclick="exportWord()" title="تصدير Word"><i class="fas fa-file-word"></i> Word</button>
             </div>
         </div>
 
-        <!-- 5. Smart Database Table -->
-        <div class="table-container">
+        <!-- ==================== TABLE ==================== -->
+        <div class="table-container" id="printableTable">
             <table>
                 <thead>
                     <tr>
                         <th>الاسم</th>
                         <th>الرقم القومي</th>
                         <th>الهاتف</th>
-                        <th>الحالة الاجتماعية</th>
+                        <th>الحالة</th>
                         <th>الأطفال</th>
                         <th>نوع الدعم</th>
-                        <th>إجراءات (تم التسليم / تعديل / حذف)</th>
+                        <th>حالة التسليم</th>
+                        <th>إجراءات</th>
                     </tr>
                 </thead>
-                <tbody id="tableBody">
-                    <!-- سيتم إضافة البيانات هنا برمجياً -->
-                </tbody>
+                <tbody id="tableBody"></tbody>
             </table>
         </div>
     </div>
 
-    <!-- 
-      JavaScript & Firebase Configuration 
-    -->
+    <!-- ==================== FIREBASE & SCRIPTS ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, deleteDoc, doc, updateDoc, getDocs, where } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            onSnapshot,
+            query,
+            orderBy,
+            deleteDoc,
+            doc,
+            updateDoc,
+            getDocs,
+            where
+        } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAhs6Qqzu8fzQOzOoZkUOCnNJ-0TWUP8S4",
@@ -581,91 +1215,173 @@
         const db = getFirestore(app);
         const casesCollection = collection(db, "cases");
 
+        // ========== DOM ELEMENTS ==========
         const form = document.getElementById('addCaseForm');
         const tableBody = document.getElementById('tableBody');
         const searchInput = document.getElementById('searchInput');
         const filterSupport = document.getElementById('filterSupport');
+        const editModal = document.getElementById('editModal');
+        const editForm = document.getElementById('editForm');
+        const closeEditModalBtn = document.getElementById('closeEditModalBtn');
+        const darkModeBtn = document.getElementById('darkModeToggle');
+        const refreshBtn = document.getElementById('refreshBtn');
+        const imageModal = document.getElementById("imageModal");
+        const logoImg = document.getElementById("logoImage");
+        const modalImg = document.getElementById("expandedImg");
+        const closeImageModal = document.getElementsByClassName("close-modal")[0];
 
-        // 1. عرض تاريخ اليوم باللغة العربية
+        let allCases = [];
+        let currentFilteredData = [];
+
+        // ========== DATE ==========
         const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
         document.getElementById('currentDate').innerText = new Date().toLocaleDateString('ar-EG', dateOptions);
 
-        // 2. زر الوضع الليلي (Dark Mode)
-        const darkModeBtn = document.getElementById('darkModeToggle');
+        // ========== DARK MODE ==========
         darkModeBtn.addEventListener('click', () => {
             document.body.classList.toggle('dark-mode');
+            updateDarkModeButton();
+        });
+
+        function updateDarkModeButton() {
             if (document.body.classList.contains('dark-mode')) {
                 darkModeBtn.innerHTML = '<i class="fas fa-sun"></i>';
                 darkModeBtn.style.color = '#d4a017';
             } else {
                 darkModeBtn.innerHTML = '<i class="fas fa-moon"></i>';
-                darkModeBtn.style.color = 'var(--text-dark)';
+                darkModeBtn.style.color = '';
+            }
+        }
+
+        // ========== REFRESH BUTTON ==========
+        refreshBtn.addEventListener('click', () => {
+            refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            setTimeout(() => {
+                refreshBtn.innerHTML = '<i class="fas fa-sync-alt"></i>';
+            }, 800);
+            // onSnapshot will auto-refresh, this is just visual feedback
+        });
+
+        // ========== IMAGE MODAL ==========
+        logoImg.onclick = function() {
+            imageModal.style.display = "flex";
+            modalImg.src = this.src;
+        };
+        closeImageModal.onclick = function() {
+            imageModal.style.display = "none";
+        };
+        imageModal.onclick = function(e) {
+            if (e.target !== modalImg) {
+                imageModal.style.display = "none";
+            }
+        };
+
+        // ========== EDIT MODAL ==========
+        closeEditModalBtn.onclick = function() { editModal.style.display = 'none'; };
+        editModal.onclick = function(e) {
+            if (e.target === editModal) editModal.style.display = 'none';
+        };
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                editModal.style.display = 'none';
+                imageModal.style.display = 'none';
             }
         });
 
-        // 3. تكبير الصورة عند الضغط عليها (Modal)
-        const modal = document.getElementById("imageModal");
-        const img = document.getElementById("logoImage");
-        const modalImg = document.getElementById("expandedImg");
-        const span = document.getElementsByClassName("close-modal")[0];
-
-        img.onclick = function(){
-            modal.style.display = "flex";
-            modalImg.src = this.src;
-        }
-
-        span.onclick = function() { 
-            modal.style.display = "none";
-        }
-        
-        // إغلاق الصورة عند الضغط في أي مكان بالشاشة خارجها
-        modal.onclick = function(e) {
-            if (e.target !== modalImg) {
-                modal.style.display = "none";
-            }
-        }
-
-        let allCases = [];
-
-        // إضافة حالة جديدة 
+        // ========== ADD CASE FORM ==========
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             const btn = form.querySelector('.btn-submit');
+            const originalHTML = btn.innerHTML;
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...';
             btn.disabled = true;
 
+            const supportTypes = [];
+            document.querySelectorAll('.support-checkbox:checked').forEach(cb => supportTypes.push(cb.value));
+
+            if (supportTypes.length === 0) {
+                alert('⚠️ يرجى اختيار نوع دعم واحد على الأقل.');
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+                return;
+            }
+
             const newCase = {
-                fullName: document.getElementById('fullName').value,
-                nationalId: document.getElementById('nationalId').value,
-                phone: document.getElementById('phone').value,
+                fullName: document.getElementById('fullName').value.trim(),
+                nationalId: document.getElementById('nationalId').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
                 childrenCount: Number(document.getElementById('childrenCount').value),
                 socialStatus: document.getElementById('socialStatus').value,
-                supportType: document.getElementById('supportType').value,
+                supportTypes: supportTypes,
                 isDelivered: false,
+                deliveredAt: null,
                 timestamp: new Date()
             };
 
             try {
                 const q = query(casesCollection, where("nationalId", "==", newCase.nationalId));
                 const querySnapshot = await getDocs(q);
-                
+
                 if (!querySnapshot.empty) {
-                    alert("⚠️ عذراً! هذا الرقم القومي مسجل بالفعل في المنظومة.");
+                    alert('⚠️ عذراً! هذا الرقم القومي مسجل بالفعل في المنظومة.');
                 } else {
                     await addDoc(casesCollection, newCase);
                     form.reset();
+                    document.querySelectorAll('.support-checkbox:checked').forEach(cb => cb.checked = false);
                     document.getElementById('fullName').focus();
                 }
             } catch (error) {
                 console.error("Error adding document: ", error);
-                alert("حدث خطأ أثناء الحفظ. تأكد من إعدادات Firestore.");
+                alert('حدث خطأ أثناء الحفظ. تأكد من الاتصال بالإنترنت.');
             } finally {
-                btn.innerHTML = '<i class="fas fa-save"></i> حفظ وتسجيل الحالة';
+                btn.innerHTML = originalHTML;
                 btn.disabled = false;
             }
         });
 
-        // جلب البيانات لحظياً وعرضها
+        // ========== EDIT FORM SUBMIT ==========
+        editForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = editForm.querySelector('.btn-submit');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...';
+            btn.disabled = true;
+
+            const caseId = document.getElementById('editCaseId').value;
+            const supportTypes = [];
+            document.querySelectorAll('.edit-support-checkbox:checked').forEach(cb => supportTypes.push(cb
+                .value));
+
+            if (supportTypes.length === 0) {
+                alert('⚠️ يرجى اختيار نوع دعم واحد على الأقل.');
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+                return;
+            }
+
+            const updatedData = {
+                fullName: document.getElementById('editFullName').value.trim(),
+                nationalId: document.getElementById('editNationalId').value.trim(),
+                phone: document.getElementById('editPhone').value.trim(),
+                childrenCount: Number(document.getElementById('editChildrenCount').value),
+                socialStatus: document.getElementById('editSocialStatus').value,
+                supportTypes: supportTypes,
+            };
+
+            try {
+                const caseRef = doc(db, "cases", caseId);
+                await updateDoc(caseRef, updatedData);
+                editModal.style.display = 'none';
+            } catch (error) {
+                console.error("Error updating document: ", error);
+                alert('حدث خطأ أثناء التعديل. تأكد من الاتصال بالإنترنت.');
+            } finally {
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+            }
+        });
+
+        // ========== REAL-TIME LISTENER ==========
         const qDB = query(casesCollection, orderBy("fullName", "asc"));
         onSnapshot(qDB, (snapshot) => {
             allCases = [];
@@ -673,13 +1389,26 @@
             let totalMedical = 0;
             let totalChildren = 0;
 
-            snapshot.forEach((doc) => {
-                const data = doc.data();
-                allCases.push({ id: doc.id, ...data });
-                
-                if(data.supportType === 'كرتونة بنك الطعام') totalBoxes++;
-                if(data.supportType === 'علاج شهري') totalMedical++;
-                totalChildren += data.childrenCount;
+            snapshot.forEach((docSnap) => {
+                const data = docSnap.data();
+                // Normalize supportTypes
+                let types = [];
+                if (data.supportTypes && Array.isArray(data.supportTypes)) {
+                    types = data.supportTypes;
+                } else if (data.supportType && typeof data.supportType === 'string') {
+                    types = [data.supportType];
+                }
+
+                const item = {
+                    id: docSnap.id,
+                    ...data,
+                    supportTypes: types
+                };
+                allCases.push(item);
+
+                if (types.includes('كرتونة بنك الطعام')) totalBoxes++;
+                if (types.includes('علاج شهري')) totalMedical++;
+                totalChildren += (data.childrenCount || 0);
             });
 
             document.getElementById('totalCases').innerText = allCases.length;
@@ -687,73 +1416,288 @@
             document.getElementById('totalMedical').innerText = totalMedical;
             document.getElementById('totalChildren').innerText = totalChildren;
 
-            filterData(); // رسم الجدول بالبيانات المحدثة مع الحفاظ على الفلتر النشط
+            filterData();
         });
 
-        // رسم الجدول
+        // ========== FILTER & RENDER ==========
+        searchInput.addEventListener('input', filterData);
+        filterSupport.addEventListener('change', filterData);
+
+        function filterData() {
+            const searchVal = searchInput.value.toLowerCase().trim();
+            const filterVal = filterSupport.value;
+
+            currentFilteredData = allCases.filter(item => {
+                const matchSearch = item.fullName.toLowerCase().includes(searchVal) ||
+                    item.nationalId.includes(searchVal);
+                const matchFilter = filterVal === 'الكل' || (item.supportTypes && item.supportTypes.includes(
+                    filterVal));
+                return matchSearch && matchFilter;
+            });
+            renderTable(currentFilteredData);
+        }
+
+        // ========== RENDER TABLE ==========
         function renderTable(dataArray) {
             tableBody.innerHTML = '';
+            if (dataArray.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align:center;padding:30px;color:var(--text-light);font-size:0.9rem;">
+                            <i class="fas fa-info-circle"></i> لا توجد بيانات مطابقة
+                        </td>
+                    </tr>`;
+                return;
+            }
+
             dataArray.forEach(item => {
                 const tr = document.createElement('tr');
-                
-                // تغيير لون الصف إذا تم التسليم (بشكل يتناسب مع الوضع الليلي والنهاري)
-                if(item.isDelivered) {
-                    tr.style.backgroundColor = document.body.classList.contains('dark-mode') ? 'rgba(40, 167, 69, 0.15)' : '#e8f5e9';
+                if (item.isDelivered) {
+                    tr.classList.add('row-delivered');
+                }
+
+                // Build support badges
+                const badgeColors = {
+                    'كرتونة بنك الطعام': 'badge-food',
+                    'علاج شهري': 'badge-medical',
+                    'مكفول هيئة إغاثة': 'badge-sponsored',
+                    'كفالة نقدية': 'badge-cash',
+                    'مساعدة زواج أيتام': 'badge-orphan',
+                    'وصلات مياه': 'badge-water',
+                    'مساعدات أخرى': 'badge-other',
+                };
+                const badgesHTML = (item.supportTypes || []).map(t =>
+                    `<span class="badge ${badgeColors[t] || 'badge-other'}">${t}</span>`
+                ).join(' ');
+
+                // Delivery info
+                let deliveryHTML = '';
+                if (item.isDelivered) {
+                    let dateStr = '';
+                    if (item.deliveredAt) {
+                        const d = new Date(item.deliveredAt);
+                        dateStr = d.toLocaleDateString('ar-EG', { year: 'numeric', month: 'short',
+                            day: 'numeric' }) +
+                            ' - ' + d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+                    }
+                    deliveryHTML = `
+                        <button class="btn-deliver is-delivered" onclick="toggleDelivered('${item.id}', true)" title="إلغاء التسليم">
+                            <i class="fas fa-check-circle"></i> تم التسليم
+                        </button>
+                        ${dateStr ? `<span class="delivery-date">📅 ${dateStr}</span>` : ''}
+                    `;
+                } else {
+                    deliveryHTML = `
+                        <button class="btn-deliver" onclick="toggleDelivered('${item.id}', false)" title="تأكيد التسليم">
+                            <i class="far fa-circle"></i> تسليم
+                        </button>
+                    `;
                 }
 
                 tr.innerHTML = `
                     <td data-label="الاسم">${item.fullName}</td>
                     <td data-label="الرقم القومي">${item.nationalId}</td>
                     <td data-label="الهاتف">${item.phone}</td>
-                    <td data-label="الحالة الاجتماعية">${item.socialStatus}</td>
+                    <td data-label="الحالة">${item.socialStatus}</td>
                     <td data-label="الأطفال">${item.childrenCount}</td>
-                    <td data-label="نوع الدعم">${item.supportType}</td>
+                    <td data-label="نوع الدعم"><div class="badge-container">${badgesHTML}</div></td>
+                    <td data-label="التسليم">${deliveryHTML}</td>
                     <td data-label="إجراءات" class="action-btns">
-                        <button class="btn-icon btn-check" onclick="toggleDelivered('${item.id}', ${item.isDelivered})" title="تأكيد الاستلام">
-                            ${item.isDelivered ? '<i class="fas fa-check-circle"></i>' : '<i class="far fa-circle"></i>'}
-                        </button>
-                        <button class="btn-icon btn-edit" onclick="editCase('${item.id}')" title="تعديل"><i class="fas fa-edit"></i></button>
-                        <button class="btn-icon btn-delete" onclick="deleteCase('${item.id}')" title="حذف"><i class="fas fa-trash"></i></button>
+                        <button class="btn-icon btn-edit" onclick="editCase('${item.id}')" title="تعديل"><i class="fas fa-edit"></i> تعديل</button>
+                        <button class="btn-icon btn-delete" onclick="deleteCase('${item.id}')" title="حذف"><i class="fas fa-trash"></i> حذف</button>
                     </td>
                 `;
                 tableBody.appendChild(tr);
             });
         }
 
-        // البحث والفلترة
-        searchInput.addEventListener('input', filterData);
-        filterSupport.addEventListener('change', filterData);
-
-        function filterData() {
-            const searchVal = searchInput.value.toLowerCase();
-            const filterVal = filterSupport.value;
-
-            const filtered = allCases.filter(item => {
-                const matchSearch = item.fullName.toLowerCase().includes(searchVal) || item.nationalId.includes(searchVal);
-                const matchFilter = filterVal === 'الكل' || item.supportType === filterVal;
-                return matchSearch && matchFilter;
-            });
-            renderTable(filtered);
-        }
-
-        // الإجراءات
+        // ========== ACTIONS ==========
         window.deleteCase = async (id) => {
-            if(confirm("هل أنت متأكد من حذف هذه الحالة نهائياً؟")) {
-                await deleteDoc(doc(db, "cases", id));
+            if (confirm('هل أنت متأكد من حذف هذه الحالة نهائياً؟\nلا يمكن التراجع عن هذا الإجراء.')) {
+                try {
+                    await deleteDoc(doc(db, "cases", id));
+                } catch (error) {
+                    console.error("Error deleting: ", error);
+                    alert('حدث خطأ أثناء الحذف.');
+                }
             }
         };
 
         window.toggleDelivered = async (id, currentState) => {
+            // Find the button that was clicked and disable it
+            const allDeliverBtns = document.querySelectorAll(`.btn-deliver[onclick*="${id}"]`);
+            allDeliverBtns.forEach(b => { b.disabled = true;
+                b.style.opacity = '0.6'; });
+
             const caseRef = doc(db, "cases", id);
-            await updateDoc(caseRef, {
-                isDelivered: !currentState
-            });
+            const newState = !currentState;
+            const updatePayload = {
+                isDelivered: newState,
+                deliveredAt: newState ? new Date().toISOString() : null,
+            };
+
+            try {
+                await updateDoc(caseRef, updatePayload);
+            } catch (error) {
+                console.error("Error toggling delivery: ", error);
+                alert('⚠️ حدث خطأ أثناء تحديث حالة التسليم. حاول مرة أخرى.');
+                // Re-enable buttons on error (onSnapshot will refresh anyway)
+                allDeliverBtns.forEach(b => { b.disabled = false;
+                    b.style.opacity = '1'; });
+            }
+            // On success, onSnapshot will refresh the UI automatically
         };
 
         window.editCase = (id) => {
-            alert("ميزة التعديل تتطلب فتح نافذة منبثقة (Modal) لتعديل البيانات، يمكنك برمجتها كخطوة تالية استناداً لهذا الهيكل.");
+            const caseData = allCases.find(c => c.id === id);
+            if (!caseData) {
+                alert('لم يتم العثور على بيانات الحالة.');
+                return;
+            }
+
+            // Populate edit form
+            document.getElementById('editCaseId').value = caseData.id;
+            document.getElementById('editFullName').value = caseData.fullName || '';
+            document.getElementById('editNationalId').value = caseData.nationalId || '';
+            document.getElementById('editPhone').value = caseData.phone || '';
+            document.getElementById('editChildrenCount').value = caseData.childrenCount || 0;
+            document.getElementById('editSocialStatus').value = caseData.socialStatus || 'أرملة';
+
+            // Reset all checkboxes
+            document.querySelectorAll('.edit-support-checkbox').forEach(cb => cb.checked = false);
+            // Check matching ones
+            if (caseData.supportTypes && Array.isArray(caseData.supportTypes)) {
+                document.querySelectorAll('.edit-support-checkbox').forEach(cb => {
+                    if (caseData.supportTypes.includes(cb.value)) {
+                        cb.checked = true;
+                    }
+                });
+            }
+
+            editModal.style.display = 'flex';
+            document.getElementById('editFullName').focus();
         };
 
-    </script>
+        // ========== EXPORT FUNCTIONS ==========
+        function getExportData() {
+            return currentFilteredData;
+        }
+
+        function getBadgeLabel(type) {
+            return type;
+        }
+
+        window.exportPDF = function() {
+            const data = getExportData();
+            if (data.length === 0) {
+                alert('لا توجد بيانات لطباعتها.');
+                return;
+            }
+            // Add a temporary title for print
+            let titleEl = document.getElementById('printTitle');
+            if (!titleEl) {
+                titleEl = document.createElement('h2');
+                titleEl.id = 'printTitle';
+                titleEl.style.cssText =
+                    'text-align:center;margin:10px 0;color:#005a36;display:none;font-family:Cairo,sans-serif;';
+                titleEl.innerText = 'تقرير لجنة زكاة الكوم الطويل - ' + new Date().toLocaleDateString('ar-EG',
+                    dateOptions);
+                document.querySelector('.table-container').prepend(titleEl);
+            }
+            titleEl.style.display = 'block';
+            window.print();
+            setTimeout(() => { titleEl.style.display = 'none'; }, 500);
+        };
+
+        window.exportExcel = function() {
+            const data = getExportData();
+            if (data.length === 0) {
+                alert('لا توجد بيانات لتصديرها.');
+                return;
+            }
+            // Build CSV with BOM for Arabic
+            let csv = '\uFEFF';
+            csv += 'الاسم,الرقم القومي,الهاتف,الحالة الاجتماعية,عدد الأطفال,نوع الدعم,حالة التسليم,تاريخ التسليم\n';
+            data.forEach(item => {
+                const typesStr = (item.supportTypes || []).join(' / ');
+                const deliveredStr = item.isDelivered ? 'تم التسليم' : 'لم يتم';
+                const dateStr = item.deliveredAt ? new Date(item.deliveredAt).toLocaleString('ar-EG') : '';
+                csv +=
+                    `"${item.fullName}","${item.nationalId}","${item.phone}","${item.socialStatus}","${item.childrenCount}","${typesStr}","${deliveredStr}","${dateStr}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'تقرير_زكاة_الكوم_الطويل.csv';
+            link.click();
+            URL.revokeObjectURL(url);
+        };
+
+        window.exportWord = function() {
+            const data = getExportData();
+            if (data.length === 0) {
+                alert('لا توجد بيانات لتصديرها.');
+                return;
+            }
+            const badgeColors = {
+                'كرتونة بنك الطعام': 'badge-food',
+                'علاج شهري': 'badge-medical',
+                'مكفول هيئة إغاثة': 'badge-sponsored',
+                'كفالة نقدية': 'badge-cash',
+                'مساعدة زواج أيتام': 'badge-orphan',
+                'وصلات مياه': 'badge-water',
+                'مساعدات أخرى': 'badge-other',
+            };
+            let rowsHTML = '';
+            data.forEach(item => {
+                const badgesHTML = (item.supportTypes || []).map(t =>
+                    `<span style="display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;margin:1px;background:#f0f0f0;">${t}</span>`
+                ).join(' ');
+                const deliveredStr = item.isDelivered ? '✅ تم التسليم' : '❌ لم يتم';
+                const dateStr = item.deliveredAt ? new Date(item.deliveredAt).toLocaleString('ar-EG') :
+                '';
+                rowsHTML += `
+                    <tr>
+                        <td>${item.fullName}</td>
+                        <td>${item.nationalId}</td>
+                        <td>${item.phone}</td>
+                        <td>${item.socialStatus}</td>
+                        <td>${item.childrenCount}</td>
+                        <td>${badgesHTML}</td>
+                        <td>${deliveredStr} ${dateStr ? '<br/><small>' + dateStr + '</small>' : ''}</td>
+                    </tr>`;
+            });
+
+            const htmlContent = `
+                <html dir="rtl" lang="ar">
+                <head><meta charset="UTF-8"><style>
+                    body{font-family:'Cairo',sans-serif;direction:rtl;padding:20px;}
+                    h2{color:#005a36;text-align:center;}
+                    table{width:100%;border-collapse:collapse;margin-top:15px;}
+                    th,td{border:1px solid #ccc;padding:8px;text-align:right;font-size:13px;}
+                    th{background:#005a36;color:#fff;}
+    </style></head>
+    <body>
+        <h2>تقرير لجنة زكاة الكوم الطويل</h2>
+        <p>تاريخ التصدير: ${new Date().toLocaleDateString('ar-EG', dateOptions)}</p>
+        <table><thead><tr><th>الاسم</th><th>الرقم القومي</th><th>الهاتف</th><th>الحالة</th><th>الأطفال</th><th>الدعم</th><th>التسليم</th></tr></thead><tbody>${rowsHTML}</tbody></table>
+    </body>
+    </html>`;
+
+const blob = new Blob([htmlContent], { type: 'application/msword;charset=utf-8;' });
+const url = URL.createObjectURL(blob);
+const link = document.createElement('a');
+link.href = url;
+link.download = 'تقرير_زكاة_الكوم_الطويل.doc';
+link.click();
+URL.revokeObjectURL(url);
+};
+
+// Make export functions globally accessible
+window.exportPDF = window.exportPDF;
+window.exportExcel = window.exportExcel;
+window.exportWord = window.exportWord;
+</script>
 </body>
 </html>
