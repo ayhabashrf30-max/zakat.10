@@ -1185,6 +1185,11 @@
         </div>
     </div>
 
+    <!-- ==================== FOOTER (ثابت أسفل الصفحة) ==================== -->
+    <div style="position: fixed; bottom: 0; left: 0; width: 100%; background: #005a36; color: #fff; text-align: center; padding: 6px; font-size: 0.75rem; z-index: 999; font-family: 'Cairo', sans-serif; box-shadow: 0 -2px 10px rgba(0,0,0,0.2);">
+        Powered by Ehab Ashraf © 2026
+    </div>
+
     <!-- ==================== FIREBASE & SCRIPTS ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
@@ -1259,7 +1264,6 @@
             setTimeout(() => {
                 refreshBtn.innerHTML = '<i class="fas fa-sync-alt"></i>';
             }, 800);
-            // onSnapshot will auto-refresh, this is just visual feedback
         });
 
         // ========== IMAGE MODAL ==========
@@ -1391,7 +1395,6 @@
 
             snapshot.forEach((docSnap) => {
                 const data = docSnap.data();
-                // Normalize supportTypes
                 let types = [];
                 if (data.supportTypes && Array.isArray(data.supportTypes)) {
                     types = data.supportTypes;
@@ -1456,7 +1459,6 @@
                     tr.classList.add('row-delivered');
                 }
 
-                // Build support badges
                 const badgeColors = {
                     'كرتونة بنك الطعام': 'badge-food',
                     'علاج شهري': 'badge-medical',
@@ -1470,7 +1472,6 @@
                     `<span class="badge ${badgeColors[t] || 'badge-other'}">${t}</span>`
                 ).join(' ');
 
-                // Delivery info
                 let deliveryHTML = '';
                 if (item.isDelivered) {
                     let dateStr = '';
@@ -1524,7 +1525,6 @@
         };
 
         window.toggleDelivered = async (id, currentState) => {
-            // Find the button that was clicked and disable it
             const allDeliverBtns = document.querySelectorAll(`.btn-deliver[onclick*="${id}"]`);
             allDeliverBtns.forEach(b => { b.disabled = true;
                 b.style.opacity = '0.6'; });
@@ -1541,11 +1541,9 @@
             } catch (error) {
                 console.error("Error toggling delivery: ", error);
                 alert('⚠️ حدث خطأ أثناء تحديث حالة التسليم. حاول مرة أخرى.');
-                // Re-enable buttons on error (onSnapshot will refresh anyway)
                 allDeliverBtns.forEach(b => { b.disabled = false;
                     b.style.opacity = '1'; });
             }
-            // On success, onSnapshot will refresh the UI automatically
         };
 
         window.editCase = (id) => {
@@ -1555,7 +1553,6 @@
                 return;
             }
 
-            // Populate edit form
             document.getElementById('editCaseId').value = caseData.id;
             document.getElementById('editFullName').value = caseData.fullName || '';
             document.getElementById('editNationalId').value = caseData.nationalId || '';
@@ -1563,9 +1560,7 @@
             document.getElementById('editChildrenCount').value = caseData.childrenCount || 0;
             document.getElementById('editSocialStatus').value = caseData.socialStatus || 'أرملة';
 
-            // Reset all checkboxes
             document.querySelectorAll('.edit-support-checkbox').forEach(cb => cb.checked = false);
-            // Check matching ones
             if (caseData.supportTypes && Array.isArray(caseData.supportTypes)) {
                 document.querySelectorAll('.edit-support-checkbox').forEach(cb => {
                     if (caseData.supportTypes.includes(cb.value)) {
@@ -1583,17 +1578,12 @@
             return currentFilteredData;
         }
 
-        function getBadgeLabel(type) {
-            return type;
-        }
-
         window.exportPDF = function() {
             const data = getExportData();
             if (data.length === 0) {
                 alert('لا توجد بيانات لطباعتها.');
                 return;
             }
-            // Add a temporary title for print
             let titleEl = document.getElementById('printTitle');
             if (!titleEl) {
                 titleEl = document.createElement('h2');
@@ -1615,7 +1605,6 @@
                 alert('لا توجد بيانات لتصديرها.');
                 return;
             }
-            // Build CSV with BOM for Arabic
             let csv = '\uFEFF';
             csv += 'الاسم,الرقم القومي,الهاتف,الحالة الاجتماعية,عدد الأطفال,نوع الدعم,حالة التسليم,تاريخ التسليم\n';
             data.forEach(item => {
@@ -1640,15 +1629,6 @@
                 alert('لا توجد بيانات لتصديرها.');
                 return;
             }
-            const badgeColors = {
-                'كرتونة بنك الطعام': 'badge-food',
-                'علاج شهري': 'badge-medical',
-                'مكفول هيئة إغاثة': 'badge-sponsored',
-                'كفالة نقدية': 'badge-cash',
-                'مساعدة زواج أيتام': 'badge-orphan',
-                'وصلات مياه': 'badge-water',
-                'مساعدات أخرى': 'badge-other',
-            };
             let rowsHTML = '';
             data.forEach(item => {
                 const badgesHTML = (item.supportTypes || []).map(t =>
@@ -1694,7 +1674,6 @@ link.click();
 URL.revokeObjectURL(url);
 };
 
-// Make export functions globally accessible
 window.exportPDF = window.exportPDF;
 window.exportExcel = window.exportExcel;
 window.exportWord = window.exportWord;
