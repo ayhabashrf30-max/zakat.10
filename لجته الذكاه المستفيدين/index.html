@@ -44,7 +44,7 @@
         body {
             background-color: var(--bg-color);
             color: var(--text-dark);
-            padding-bottom: 40px;
+            padding-bottom: 50px;
             transition: background-color var(--transition), color var(--transition);
             -webkit-tap-highlight-color: transparent;
             -webkit-font-smoothing: antialiased;
@@ -72,6 +72,7 @@
             align-items: center;
             gap: 12px;
             flex-shrink: 0;
+            cursor: pointer;
         }
 
         .logo-img {
@@ -117,7 +118,7 @@
         .header-actions button {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            font-size: 1.2rem;
+            font-size: 1rem;
             color: var(--text-dark);
             cursor: pointer;
             transition: all var(--transition);
@@ -127,11 +128,21 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            white-space: nowrap;
+            padding: 0;
         }
         .header-actions button:hover {
             color: var(--secondary-color);
             border-color: var(--secondary-color);
             background: rgba(212, 160, 23, 0.06);
+        }
+        .btn-areas {
+            width: auto !important;
+            border-radius: 20px !important;
+            padding: 0 16px !important;
+            font-weight: 700;
+            font-size: 0.85rem !important;
+            gap: 6px;
         }
 
         /* ========== DASHBOARD ========== */
@@ -231,7 +242,7 @@
             box-shadow: 0 0 0 3px rgba(0, 90, 54, 0.08);
         }
 
-        /* Checkbox group for support types */
+        /* Checkbox group */
         .checkbox-group-full {
             grid-column: 1 / -1;
             background: var(--bg-color);
@@ -443,11 +454,19 @@
         body.dark-mode tr:hover {
             background-color: rgba(255, 255, 255, 0.04);
         }
-        tr.row-delivered {
-            background-color: rgba(40, 167, 69, 0.07);
-        }
-        body.dark-mode tr.row-delivered {
-            background-color: rgba(40, 167, 69, 0.12);
+
+        .row-number {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 26px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
         }
 
         /* Support badges */
@@ -493,6 +512,11 @@
             background: #ffe0b2;
             color: #5d3a00;
         }
+        .badge-area {
+            background: #e8e8e8;
+            color: #333;
+            font-weight: 700;
+        }
 
         /* Action buttons */
         .action-btns {
@@ -520,44 +544,6 @@
         .btn-icon:hover {
             transform: scale(1.08);
         }
-        .btn-deliver {
-            color: var(--success);
-            border: 1px solid var(--success);
-            border-radius: 20px;
-            padding: 4px 12px;
-            font-weight: 700;
-            font-size: 0.75rem;
-            transition: all var(--transition);
-            background: transparent;
-            white-space: nowrap;
-        }
-        .btn-deliver:hover {
-            background: var(--success);
-            color: #fff;
-            transform: scale(1.04);
-        }
-        .btn-deliver.is-delivered {
-            background: var(--success);
-            color: #fff;
-            border-color: var(--success);
-        }
-        .btn-deliver.is-delivered:hover {
-            background: #218838;
-            border-color: #1e7e34;
-        }
-        .btn-deliver:disabled {
-            opacity: 0.6;
-            cursor: wait;
-            transform: none !important;
-        }
-        .delivery-date {
-            display: block;
-            font-size: 0.65rem;
-            color: var(--success);
-            font-weight: 500;
-            margin-top: 2px;
-            white-space: nowrap;
-        }
         .btn-delete {
             color: var(--danger);
         }
@@ -571,6 +557,62 @@
         .btn-edit:hover {
             background: rgba(212, 160, 23, 0.08);
             border-radius: 6px;
+        }
+
+        /* ========== AREA SCREEN ========== */
+        #areaScreen {
+            display: none;
+        }
+        .area-cards {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 30px 4%;
+        }
+        .area-card {
+            background: var(--card-bg);
+            padding: 30px 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            transition: all var(--transition);
+            border: 2px solid transparent;
+            min-width: 150px;
+        }
+        .area-card:hover {
+            border-color: var(--secondary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .area-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            display: block;
+        }
+        .back-btn {
+            margin: 20px 4%;
+            padding: 10px 20px;
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all var(--transition);
+        }
+        .back-btn:hover {
+            opacity: 0.9;
         }
 
         /* ========== MODALS ========== */
@@ -716,12 +758,14 @@
             .export-btns,
             .action-btns,
             .btn-icon,
-            .btn-deliver,
             .btn-submit,
             .header-actions,
             #imageModal,
             .edit-modal-overlay,
-            .modal {
+            .modal,
+            #areaScreen,
+            .back-btn,
+            #printTitle {
                 display: none !important;
             }
             .table-container {
@@ -751,9 +795,6 @@
                 border: 1px solid #999 !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
-            }
-            .delivery-date {
-                color: #000 !important;
             }
             .container {
                 padding: 0 !important;
@@ -787,7 +828,11 @@
             .header-actions button {
                 width: 34px;
                 height: 34px;
-                font-size: 1rem;
+                font-size: 0.85rem;
+            }
+            .btn-areas {
+                padding: 0 12px !important;
+                font-size: 0.75rem !important;
             }
 
             .dashboard {
@@ -856,7 +901,7 @@
                 gap: 4px;
             }
 
-            /* Mobile table → cards */
+            /* Mobile table cards */
             .table-container {
                 border-radius: 10px;
             }
@@ -913,18 +958,10 @@
                 margin-top: 4px;
                 gap: 8px;
             }
-            .btn-deliver {
-                font-size: 0.72rem;
-                padding: 3px 10px;
-            }
-            .delivery-date {
-                font-size: 0.62rem;
-            }
             .badge {
                 font-size: 0.65rem;
                 padding: 2px 7px;
             }
-
             .edit-modal-content {
                 max-width: 95%;
                 padding: 14px 10px;
@@ -938,6 +975,14 @@
                 font-size: 24px;
                 width: 30px;
                 height: 30px;
+            }
+            .area-card {
+                padding: 20px 25px;
+                font-size: 1.1rem;
+                min-width: 120px;
+            }
+            .area-card i {
+                font-size: 2rem;
             }
         }
 
@@ -975,10 +1020,6 @@
                 font-size: 0.68rem;
                 padding: 6px 8px;
             }
-            .btn-deliver {
-                font-size: 0.7rem;
-                padding: 3px 8px;
-            }
         }
     </style>
 </head>
@@ -986,7 +1027,7 @@
 
     <!-- ==================== HEADER ==================== -->
     <header>
-        <div class="logo-container">
+        <div class="logo-container" id="logoContainer" title="العودة للرئيسية">
             <img src="1.jpg" alt="شعار لجنة زكاة الكوم الطويل" class="logo-img" id="logoImage" title="اضغط لتكبير الشعار">
             <div class="header-title">
                 <h1>لجنة زكاة الكوم الطويل</h1>
@@ -994,6 +1035,7 @@
             </div>
         </div>
         <div class="header-actions">
+            <button class="btn-areas" id="btnAreas" title="عرض المناطق"><i class="fas fa-map-marker-alt"></i> المناطق</button>
             <button id="darkModeToggle" title="تبديل الوضع الليلي"><i class="fas fa-moon"></i></button>
             <button id="refreshBtn" title="تحديث البيانات"><i class="fas fa-sync-alt"></i></button>
         </div>
@@ -1017,6 +1059,10 @@
                     <input type="text" id="editFullName" required placeholder="أدخل الاسم">
                 </div>
                 <div class="input-group">
+                    <label>اسم الزوج (اختياري)</label>
+                    <input type="text" id="editHusbandName" placeholder="أدخل اسم الزوج إن وجد">
+                </div>
+                <div class="input-group">
                     <label>الرقم القومي (14 رقم)</label>
                     <input type="text" id="editNationalId" required pattern="[0-9]{14}" maxlength="14" placeholder="مثال: 29010101234567">
                 </div>
@@ -1025,7 +1071,7 @@
                     <input type="tel" id="editPhone" required placeholder="010...">
                 </div>
                 <div class="input-group">
-                    <label>عدد الأطفال</label>
+                    <label>عدد الأولاد</label>
                     <input type="number" id="editChildrenCount" min="0" value="0" required>
                 </div>
                 <div class="input-group">
@@ -1035,7 +1081,16 @@
                         <option value="مطلقة">مطلقة</option>
                         <option value="متزوج/ة">متزوج/ة</option>
                         <option value="كبير في السن">كبير في السن</option>
-                        <option value="عاطل عن العمل">عاطل عن العمل</option>
+                        <option value="لا يعمل">لا يعمل</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>المنطقة (اختياري)</label>
+                    <select id="editArea">
+                        <option value="">-- بدون منطقة --</option>
+                        <option value="أشرف">أشرف</option>
+                        <option value="عصام">عصام</option>
+                        <option value="حسام">حسام</option>
                     </select>
                 </div>
                 <div class="checkbox-group-full">
@@ -1057,135 +1112,199 @@
         </div>
     </div>
 
-    <!-- ==================== DASHBOARD ==================== -->
-    <div class="dashboard">
-        <div class="stat-card">
-            <div class="stat-icon"><i class="fas fa-users"></i></div>
-            <div class="stat-info">
-                <h3 id="totalCases">0</h3>
-                <p>إجمالي الحالات</p>
+    <!-- ==================== MAIN SCREEN ==================== -->
+    <div id="mainScreen">
+        <!-- DASHBOARD -->
+        <div class="dashboard">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-info">
+                    <h3 id="totalCases">0</h3>
+                    <p>إجمالي الحالات</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-box-open"></i></div>
+                <div class="stat-info">
+                    <h3 id="totalBoxes">0</h3>
+                    <p>كراتين الطعام</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-pills"></i></div>
+                <div class="stat-info">
+                    <h3 id="totalMedical">0</h3>
+                    <p>مستحقي العلاج</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-child"></i></div>
+                <div class="stat-info">
+                    <h3 id="totalChildren">0</h3>
+                    <p>إجمالي الأولاد</p>
+                </div>
             </div>
         </div>
-        <div class="stat-card">
-            <div class="stat-icon"><i class="fas fa-box-open"></i></div>
-            <div class="stat-info">
-                <h3 id="totalBoxes">0</h3>
-                <p>كراتين الطعام</p>
-            </div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-icon"><i class="fas fa-pills"></i></div>
-            <div class="stat-info">
-                <h3 id="totalMedical">0</h3>
-                <p>مستحقي العلاج</p>
-            </div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-icon"><i class="fas fa-child"></i></div>
-            <div class="stat-info">
-                <h3 id="totalChildren">0</h3>
-                <p>إجمالي الأطفال</p>
-            </div>
-        </div>
-    </div>
 
-    <!-- ==================== ADD FORM ==================== -->
-    <div class="container">
-        <div class="form-panel">
-            <h2 class="section-title"><i class="fas fa-user-plus"></i> تسجيل حالة جديدة</h2>
-            <form id="addCaseForm" class="form-grid">
-                <div class="input-group">
-                    <label>الاسم الرباعي الكامل</label>
-                    <input type="text" id="fullName" required placeholder="أدخل الاسم الرباعي">
+        <!-- ADD FORM -->
+        <div class="container">
+            <div class="form-panel">
+                <h2 class="section-title"><i class="fas fa-user-plus"></i> تسجيل حالة جديدة</h2>
+                <form id="addCaseForm" class="form-grid">
+                    <div class="input-group">
+                        <label>الاسم الرباعي الكامل</label>
+                        <input type="text" id="fullName" required placeholder="أدخل الاسم الرباعي">
+                    </div>
+                    <div class="input-group">
+                        <label>اسم الزوج (اختياري)</label>
+                        <input type="text" id="husbandName" placeholder="أدخل اسم الزوج إن وجد">
+                    </div>
+                    <div class="input-group">
+                        <label>الرقم القومي (14 رقم)</label>
+                        <input type="text" id="nationalId" required pattern="[0-9]{14}" maxlength="14" placeholder="مثال: 29010101234567">
+                    </div>
+                    <div class="input-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" id="phone" required placeholder="010...">
+                    </div>
+                    <div class="input-group">
+                        <label>عدد الأولاد</label>
+                        <input type="number" id="childrenCount" min="0" value="0" required>
+                    </div>
+                    <div class="input-group">
+                        <label>الحالة الاجتماعية</label>
+                        <select id="socialStatus" required>
+                            <option value="أرملة">أرملة</option>
+                            <option value="مطلقة">مطلقة</option>
+                            <option value="متزوج/ة">متزوج/ة</option>
+                            <option value="كبير في السن">كبير في السن</option>
+                            <option value="لا يعمل">لا يعمل</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>المنطقة (اختياري)</label>
+                        <select id="area">
+                            <option value="">-- بدون منطقة --</option>
+                            <option value="أشرف">أشرف</option>
+                            <option value="عصام">عصام</option>
+                            <option value="حسام">حسام</option>
+                        </select>
+                    </div>
+                    <div class="checkbox-group-full">
+                        <label>نوع الدعم المستحق (يمكن اختيار أكثر من نوع)</label>
+                        <div class="checkbox-list">
+                            <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="كرتونة بنك الطعام"> كرتونة بنك الطعام</label>
+                            <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="علاج شهري"> علاج شهري</label>
+                            <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="مكفول هيئة إغاثة"> مكفول هيئة إغاثة</label>
+                            <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="كفالة نقدية"> كفالة نقدية</label>
+                            <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="مساعدة زواج أيتام"> مساعدة زواج أيتام</label>
+                            <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="وصلات مياه"> وصلات مياه</label>
+                            <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="مساعدات أخرى"> مساعدات أخرى (مال - لحوم...)</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-save"></i> حفظ وتسجيل الحالة
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- SEARCH + FILTER + EXPORT -->
+        <div class="container">
+            <div class="controls-panel">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="بحث بالاسم أو الرقم القومي...">
                 </div>
-                <div class="input-group">
-                    <label>الرقم القومي (14 رقم)</label>
-                    <input type="text" id="nationalId" required pattern="[0-9]{14}" maxlength="14" placeholder="مثال: 29010101234567">
-                </div>
-                <div class="input-group">
-                    <label>رقم الهاتف</label>
-                    <input type="tel" id="phone" required placeholder="010...">
-                </div>
-                <div class="input-group">
-                    <label>عدد الأطفال</label>
-                    <input type="number" id="childrenCount" min="0" value="0" required>
-                </div>
-                <div class="input-group">
-                    <label>الحالة الاجتماعية</label>
-                    <select id="socialStatus" required>
-                        <option value="أرملة">أرملة</option>
-                        <option value="مطلقة">مطلقة</option>
-                        <option value="متزوج/ة">متزوج/ة</option>
-                        <option value="كبير في السن">كبير في السن</option>
-                        <option value="عاطل عن العمل">عاطل عن العمل</option>
+                <div class="filter-box">
+                    <select id="filterSupport">
+                        <option value="الكل">عرض كل أنواع الدعم</option>
+                        <option value="كرتونة بنك الطعام">كرتونة بنك الطعام</option>
+                        <option value="علاج شهري">علاج شهري</option>
+                        <option value="مكفول هيئة إغاثة">مكفول هيئة إغاثة</option>
+                        <option value="كفالة نقدية">كفالة نقدية</option>
+                        <option value="مساعدة زواج أيتام">مساعدة زواج أيتام</option>
+                        <option value="وصلات مياه">وصلات مياه</option>
+                        <option value="مساعدات أخرى">مساعدات أخرى</option>
                     </select>
                 </div>
-                <div class="checkbox-group-full">
-                    <label>نوع الدعم المستحق (يمكن اختيار أكثر من نوع)</label>
-                    <div class="checkbox-list">
-                        <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="كرتونة بنك الطعام"> كرتونة بنك الطعام</label>
-                        <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="علاج شهري"> علاج شهري</label>
-                        <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="مكفول هيئة إغاثة"> مكفول هيئة إغاثة</label>
-                        <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="كفالة نقدية"> كفالة نقدية</label>
-                        <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="مساعدة زواج أيتام"> مساعدة زواج أيتام</label>
-                        <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="وصلات مياه"> وصلات مياه</label>
-                        <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="مساعدات أخرى"> مساعدات أخرى (مال - لحوم...)</label>
-                    </div>
+                <div class="filter-box">
+                    <select id="filterArea">
+                        <option value="الكل">كل المناطق</option>
+                        <option value="أشرف">أشرف</option>
+                        <option value="عصام">عصام</option>
+                        <option value="حسام">حسام</option>
+                        <option value="بدون">بدون منطقة</option>
+                    </select>
                 </div>
-                <button type="submit" class="btn-submit">
-                    <i class="fas fa-save"></i> حفظ وتسجيل الحالة
-                </button>
-            </form>
+                <div class="export-btns">
+                    <button class="btn-export pdf-btn" onclick="exportPDF()" title="طباعة / حفظ PDF"><i class="fas fa-file-pdf"></i> PDF</button>
+                    <button class="btn-export excel-btn" onclick="exportExcel()" title="تصدير Excel"><i class="fas fa-file-excel"></i> Excel</button>
+                    <button class="btn-export word-btn" onclick="exportWord()" title="تصدير Word"><i class="fas fa-file-word"></i> Word</button>
+                </div>
+            </div>
+
+            <!-- TABLE -->
+            <div class="table-container" id="printableTable">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>م</th>
+                            <th>الاسم</th>
+                            <th>اسم الزوج</th>
+                            <th>الرقم القومي</th>
+                            <th>الهاتف</th>
+                            <th>الحالة</th>
+                            <th>الأولاد</th>
+                            <th>المنطقة</th>
+                            <th>نوع الدعم</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
         </div>
     </div>
 
-    <!-- ==================== SEARCH + FILTER + EXPORT ==================== -->
-    <div class="container">
-        <div class="controls-panel">
-            <div class="search-box">
-                <i class="fas fa-search"></i>
-                <input type="text" id="searchInput" placeholder="بحث بالاسم أو الرقم القومي...">
+    <!-- ==================== AREA SCREEN ==================== -->
+    <div id="areaScreen">
+        <button class="back-btn" id="backToMainBtn"><i class="fas fa-arrow-right"></i> العودة للرئيسية</button>
+        <h2 style="text-align:center; color:var(--primary-color); margin-top:10px;">اختر المنطقة لعرض الحالات</h2>
+        <div class="area-cards">
+            <div class="area-card" data-area="أشرف">
+                <i class="fas fa-user"></i> أشرف
             </div>
-            <div class="filter-box">
-                <select id="filterSupport">
-                    <option value="الكل">عرض كل أنواع الدعم</option>
-                    <option value="كرتونة بنك الطعام">كرتونة بنك الطعام</option>
-                    <option value="علاج شهري">علاج شهري</option>
-                    <option value="مكفول هيئة إغاثة">مكفول هيئة إغاثة</option>
-                    <option value="كفالة نقدية">كفالة نقدية</option>
-                    <option value="مساعدة زواج أيتام">مساعدة زواج أيتام</option>
-                    <option value="وصلات مياه">وصلات مياه</option>
-                    <option value="مساعدات أخرى">مساعدات أخرى</option>
-                </select>
+            <div class="area-card" data-area="عصام">
+                <i class="fas fa-user"></i> عصام
             </div>
-            <div class="export-btns">
-                <button class="btn-export pdf-btn" onclick="exportPDF()" title="طباعة / حفظ PDF"><i class="fas fa-file-pdf"></i> PDF</button>
-                <button class="btn-export excel-btn" onclick="exportExcel()" title="تصدير Excel"><i class="fas fa-file-excel"></i> Excel</button>
-                <button class="btn-export word-btn" onclick="exportWord()" title="تصدير Word"><i class="fas fa-file-word"></i> Word</button>
+            <div class="area-card" data-area="حسام">
+                <i class="fas fa-user"></i> حسام
             </div>
         </div>
-
-        <!-- ==================== TABLE ==================== -->
-        <div class="table-container" id="printableTable">
-            <table>
-                <thead>
-                    <tr>
-                        <th>الاسم</th>
-                        <th>الرقم القومي</th>
-                        <th>الهاتف</th>
-                        <th>الحالة</th>
-                        <th>الأطفال</th>
-                        <th>نوع الدعم</th>
-                        <th>حالة التسليم</th>
-                        <th>إجراءات</th>
-                    </tr>
-                </thead>
-                <tbody id="tableBody"></tbody>
-            </table>
+        <div class="container" id="areaTableContainer" style="display:none;">
+            <h3 id="areaTableTitle" style="color:var(--primary-color); margin-bottom:10px;"></h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>م</th>
+                            <th>الاسم</th>
+                            <th>اسم الزوج</th>
+                            <th>الرقم القومي</th>
+                            <th>الهاتف</th>
+                            <th>الحالة</th>
+                            <th>الأولاد</th>
+                            <th>نوع الدعم</th>
+                        </tr>
+                    </thead>
+                    <tbody id="areaTableBody"></tbody>
+                </table>
+            </div>
         </div>
     </div>
 
-    <!-- ==================== FOOTER (ثابت أسفل الصفحة) ==================== -->
+    <!-- ==================== FOOTER ==================== -->
     <div style="position: fixed; bottom: 0; left: 0; width: 100%; background: #005a36; color: #fff; text-align: center; padding: 6px; font-size: 0.75rem; z-index: 999; font-family: 'Cairo', sans-serif; box-shadow: 0 -2px 10px rgba(0,0,0,0.2);">
         Powered by Ehab Ashraf © 2026
     </div>
@@ -1221,10 +1340,21 @@
         const casesCollection = collection(db, "cases");
 
         // ========== DOM ELEMENTS ==========
+        const mainScreen = document.getElementById('mainScreen');
+        const areaScreen = document.getElementById('areaScreen');
+        const btnAreas = document.getElementById('btnAreas');
+        const backToMainBtn = document.getElementById('backToMainBtn');
+        const logoContainer = document.getElementById('logoContainer');
+        const areaCards = document.querySelectorAll('.area-card');
+        const areaTableContainer = document.getElementById('areaTableContainer');
+        const areaTableTitle = document.getElementById('areaTableTitle');
+        const areaTableBody = document.getElementById('areaTableBody');
+
         const form = document.getElementById('addCaseForm');
         const tableBody = document.getElementById('tableBody');
         const searchInput = document.getElementById('searchInput');
         const filterSupport = document.getElementById('filterSupport');
+        const filterArea = document.getElementById('filterArea');
         const editModal = document.getElementById('editModal');
         const editForm = document.getElementById('editForm');
         const closeEditModalBtn = document.getElementById('closeEditModalBtn');
@@ -1237,6 +1367,7 @@
 
         let allCases = [];
         let currentFilteredData = [];
+        let currentAreaView = null;
 
         // ========== DATE ==========
         const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
@@ -1266,8 +1397,75 @@
             }, 800);
         });
 
+        // ========== NAVIGATION (Areas <-> Main) ==========
+        btnAreas.addEventListener('click', () => {
+            mainScreen.style.display = 'none';
+            areaScreen.style.display = 'block';
+            areaTableContainer.style.display = 'none';
+            currentAreaView = null;
+        });
+
+        backToMainBtn.addEventListener('click', () => {
+            areaScreen.style.display = 'none';
+            mainScreen.style.display = 'block';
+            currentAreaView = null;
+        });
+
+        logoContainer.addEventListener('click', () => {
+            areaScreen.style.display = 'none';
+            mainScreen.style.display = 'block';
+            currentAreaView = null;
+        });
+
+        areaCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const area = card.getAttribute('data-area');
+                currentAreaView = area;
+                areaTableTitle.innerText = 'حالات منطقة: ' + area;
+                renderAreaTable(area);
+                areaTableContainer.style.display = 'block';
+            });
+        });
+
+        function renderAreaTable(area) {
+            const filtered = allCases.filter(item => item.area === area);
+            areaTableBody.innerHTML = '';
+            if (filtered.length === 0) {
+                areaTableBody.innerHTML =
+                    `<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--text-light);">لا توجد حالات في هذه المنطقة</td></tr>`;
+                return;
+            }
+            filtered.forEach((item, index) => {
+                const badgeColors = {
+                    'كرتونة بنك الطعام': 'badge-food',
+                    'علاج شهري': 'badge-medical',
+                    'مكفول هيئة إغاثة': 'badge-sponsored',
+                    'كفالة نقدية': 'badge-cash',
+                    'مساعدة زواج أيتام': 'badge-orphan',
+                    'وصلات مياه': 'badge-water',
+                    'مساعدات أخرى': 'badge-other',
+                };
+                const badgesHTML = (item.supportTypes || []).map(t =>
+                    `<span class="badge ${badgeColors[t] || 'badge-other'}">${t}</span>`
+                ).join(' ');
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td data-label="م"><span class="row-number">${index + 1}</span></td>
+                    <td data-label="الاسم">${item.fullName}</td>
+                    <td data-label="اسم الزوج">${item.husbandName || '-'}</td>
+                    <td data-label="الرقم القومي">${item.nationalId}</td>
+                    <td data-label="الهاتف">${item.phone}</td>
+                    <td data-label="الحالة">${item.socialStatus}</td>
+                    <td data-label="الأولاد">${item.childrenCount}</td>
+                    <td data-label="نوع الدعم"><div class="badge-container">${badgesHTML}</div></td>
+                `;
+                areaTableBody.appendChild(tr);
+            });
+        }
+
         // ========== IMAGE MODAL ==========
-        logoImg.onclick = function() {
+        logoImg.onclick = function(e) {
+            e.stopPropagation();
             imageModal.style.display = "flex";
             modalImg.src = this.src;
         };
@@ -1312,13 +1510,13 @@
 
             const newCase = {
                 fullName: document.getElementById('fullName').value.trim(),
+                husbandName: document.getElementById('husbandName').value.trim(),
                 nationalId: document.getElementById('nationalId').value.trim(),
                 phone: document.getElementById('phone').value.trim(),
                 childrenCount: Number(document.getElementById('childrenCount').value),
                 socialStatus: document.getElementById('socialStatus').value,
+                area: document.getElementById('area').value,
                 supportTypes: supportTypes,
-                isDelivered: false,
-                deliveredAt: null,
                 timestamp: new Date()
             };
 
@@ -1354,7 +1552,7 @@
             const caseId = document.getElementById('editCaseId').value;
             const supportTypes = [];
             document.querySelectorAll('.edit-support-checkbox:checked').forEach(cb => supportTypes.push(cb
-                .value));
+            .value));
 
             if (supportTypes.length === 0) {
                 alert('⚠️ يرجى اختيار نوع دعم واحد على الأقل.');
@@ -1365,10 +1563,12 @@
 
             const updatedData = {
                 fullName: document.getElementById('editFullName').value.trim(),
+                husbandName: document.getElementById('editHusbandName').value.trim(),
                 nationalId: document.getElementById('editNationalId').value.trim(),
                 phone: document.getElementById('editPhone').value.trim(),
                 childrenCount: Number(document.getElementById('editChildrenCount').value),
                 socialStatus: document.getElementById('editSocialStatus').value,
+                area: document.getElementById('editArea').value,
                 supportTypes: supportTypes,
             };
 
@@ -1405,7 +1605,9 @@
                 const item = {
                     id: docSnap.id,
                     ...data,
-                    supportTypes: types
+                    supportTypes: types,
+                    area: data.area || '',
+                    husbandName: data.husbandName || ''
                 };
                 allCases.push(item);
 
@@ -1420,22 +1622,33 @@
             document.getElementById('totalChildren').innerText = totalChildren;
 
             filterData();
+            if (currentAreaView) {
+                renderAreaTable(currentAreaView);
+            }
         });
 
         // ========== FILTER & RENDER ==========
         searchInput.addEventListener('input', filterData);
         filterSupport.addEventListener('change', filterData);
+        filterArea.addEventListener('change', filterData);
 
         function filterData() {
             const searchVal = searchInput.value.toLowerCase().trim();
             const filterVal = filterSupport.value;
+            const areaVal = filterArea.value;
 
             currentFilteredData = allCases.filter(item => {
                 const matchSearch = item.fullName.toLowerCase().includes(searchVal) ||
                     item.nationalId.includes(searchVal);
                 const matchFilter = filterVal === 'الكل' || (item.supportTypes && item.supportTypes.includes(
                     filterVal));
-                return matchSearch && matchFilter;
+                let matchArea = true;
+                if (areaVal === 'بدون') {
+                    matchArea = !item.area || item.area === '';
+                } else if (areaVal !== 'الكل') {
+                    matchArea = item.area === areaVal;
+                }
+                return matchSearch && matchFilter && matchArea;
             });
             renderTable(currentFilteredData);
         }
@@ -1446,18 +1659,15 @@
             if (dataArray.length === 0) {
                 tableBody.innerHTML = `
                     <tr>
-                        <td colspan="8" style="text-align:center;padding:30px;color:var(--text-light);font-size:0.9rem;">
+                        <td colspan="10" style="text-align:center;padding:30px;color:var(--text-light);font-size:0.9rem;">
                             <i class="fas fa-info-circle"></i> لا توجد بيانات مطابقة
                         </td>
                     </tr>`;
                 return;
             }
 
-            dataArray.forEach(item => {
+            dataArray.forEach((item, index) => {
                 const tr = document.createElement('tr');
-                if (item.isDelivered) {
-                    tr.classList.add('row-delivered');
-                }
 
                 const badgeColors = {
                     'كرتونة بنك الطعام': 'badge-food',
@@ -1471,38 +1681,20 @@
                 const badgesHTML = (item.supportTypes || []).map(t =>
                     `<span class="badge ${badgeColors[t] || 'badge-other'}">${t}</span>`
                 ).join(' ');
-
-                let deliveryHTML = '';
-                if (item.isDelivered) {
-                    let dateStr = '';
-                    if (item.deliveredAt) {
-                        const d = new Date(item.deliveredAt);
-                        dateStr = d.toLocaleDateString('ar-EG', { year: 'numeric', month: 'short',
-                            day: 'numeric' }) +
-                            ' - ' + d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-                    }
-                    deliveryHTML = `
-                        <button class="btn-deliver is-delivered" onclick="toggleDelivered('${item.id}', true)" title="إلغاء التسليم">
-                            <i class="fas fa-check-circle"></i> تم التسليم
-                        </button>
-                        ${dateStr ? `<span class="delivery-date">📅 ${dateStr}</span>` : ''}
-                    `;
-                } else {
-                    deliveryHTML = `
-                        <button class="btn-deliver" onclick="toggleDelivered('${item.id}', false)" title="تأكيد التسليم">
-                            <i class="far fa-circle"></i> تسليم
-                        </button>
-                    `;
-                }
+                const areaBadge = item.area ?
+                    `<span class="badge badge-area">${item.area}</span>` :
+                    '<span style="color:var(--text-light);font-size:0.7rem;">-</span>';
 
                 tr.innerHTML = `
+                    <td data-label="م"><span class="row-number">${index + 1}</span></td>
                     <td data-label="الاسم">${item.fullName}</td>
+                    <td data-label="اسم الزوج">${item.husbandName || '-'}</td>
                     <td data-label="الرقم القومي">${item.nationalId}</td>
                     <td data-label="الهاتف">${item.phone}</td>
                     <td data-label="الحالة">${item.socialStatus}</td>
-                    <td data-label="الأطفال">${item.childrenCount}</td>
+                    <td data-label="الأولاد">${item.childrenCount}</td>
+                    <td data-label="المنطقة">${areaBadge}</td>
                     <td data-label="نوع الدعم"><div class="badge-container">${badgesHTML}</div></td>
-                    <td data-label="التسليم">${deliveryHTML}</td>
                     <td data-label="إجراءات" class="action-btns">
                         <button class="btn-icon btn-edit" onclick="editCase('${item.id}')" title="تعديل"><i class="fas fa-edit"></i> تعديل</button>
                         <button class="btn-icon btn-delete" onclick="deleteCase('${item.id}')" title="حذف"><i class="fas fa-trash"></i> حذف</button>
@@ -1524,28 +1716,6 @@
             }
         };
 
-        window.toggleDelivered = async (id, currentState) => {
-            const allDeliverBtns = document.querySelectorAll(`.btn-deliver[onclick*="${id}"]`);
-            allDeliverBtns.forEach(b => { b.disabled = true;
-                b.style.opacity = '0.6'; });
-
-            const caseRef = doc(db, "cases", id);
-            const newState = !currentState;
-            const updatePayload = {
-                isDelivered: newState,
-                deliveredAt: newState ? new Date().toISOString() : null,
-            };
-
-            try {
-                await updateDoc(caseRef, updatePayload);
-            } catch (error) {
-                console.error("Error toggling delivery: ", error);
-                alert('⚠️ حدث خطأ أثناء تحديث حالة التسليم. حاول مرة أخرى.');
-                allDeliverBtns.forEach(b => { b.disabled = false;
-                    b.style.opacity = '1'; });
-            }
-        };
-
         window.editCase = (id) => {
             const caseData = allCases.find(c => c.id === id);
             if (!caseData) {
@@ -1555,10 +1725,12 @@
 
             document.getElementById('editCaseId').value = caseData.id;
             document.getElementById('editFullName').value = caseData.fullName || '';
+            document.getElementById('editHusbandName').value = caseData.husbandName || '';
             document.getElementById('editNationalId').value = caseData.nationalId || '';
             document.getElementById('editPhone').value = caseData.phone || '';
             document.getElementById('editChildrenCount').value = caseData.childrenCount || 0;
             document.getElementById('editSocialStatus').value = caseData.socialStatus || 'أرملة';
+            document.getElementById('editArea').value = caseData.area || '';
 
             document.querySelectorAll('.edit-support-checkbox').forEach(cb => cb.checked = false);
             if (caseData.supportTypes && Array.isArray(caseData.supportTypes)) {
@@ -1573,7 +1745,7 @@
             document.getElementById('editFullName').focus();
         };
 
-        // ========== EXPORT FUNCTIONS ==========
+        // ========== EXPORT FUNCTIONS (رقم مسلسل + اسم + رقم قومي + هاتف فقط) ==========
         function getExportData() {
             return currentFilteredData;
         }
@@ -1584,87 +1756,36 @@
                 alert('لا توجد بيانات لطباعتها.');
                 return;
             }
-            let titleEl = document.getElementById('printTitle');
-            if (!titleEl) {
-                titleEl = document.createElement('h2');
-                titleEl.id = 'printTitle';
-                titleEl.style.cssText =
-                    'text-align:center;margin:10px 0;color:#005a36;display:none;font-family:Cairo,sans-serif;';
-                titleEl.innerText = 'تقرير لجنة زكاة الكوم الطويل - ' + new Date().toLocaleDateString('ar-EG',
-                    dateOptions);
-                document.querySelector('.table-container').prepend(titleEl);
-            }
-            titleEl.style.display = 'block';
-            window.print();
-            setTimeout(() => { titleEl.style.display = 'none'; }, 500);
-        };
-
-        window.exportExcel = function() {
-            const data = getExportData();
-            if (data.length === 0) {
-                alert('لا توجد بيانات لتصديرها.');
-                return;
-            }
-            let csv = '\uFEFF';
-            csv += 'الاسم,الرقم القومي,الهاتف,الحالة الاجتماعية,عدد الأطفال,نوع الدعم,حالة التسليم,تاريخ التسليم\n';
-            data.forEach(item => {
-                const typesStr = (item.supportTypes || []).join(' / ');
-                const deliveredStr = item.isDelivered ? 'تم التسليم' : 'لم يتم';
-                const dateStr = item.deliveredAt ? new Date(item.deliveredAt).toLocaleString('ar-EG') : '';
-                csv +=
-                    `"${item.fullName}","${item.nationalId}","${item.phone}","${item.socialStatus}","${item.childrenCount}","${typesStr}","${deliveredStr}","${dateStr}"\n`;
-            });
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = 'تقرير_زكاة_الكوم_الطويل.csv';
-            link.click();
-            URL.revokeObjectURL(url);
-        };
-
-        window.exportWord = function() {
-            const data = getExportData();
-            if (data.length === 0) {
-                alert('لا توجد بيانات لتصديرها.');
-                return;
-            }
-            let rowsHTML = '';
-            data.forEach(item => {
-                const badgesHTML = (item.supportTypes || []).map(t =>
-                    `<span style="display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;margin:1px;background:#f0f0f0;">${t}</span>`
-                ).join(' ');
-                const deliveredStr = item.isDelivered ? '✅ تم التسليم' : '❌ لم يتم';
-                const dateStr = item.deliveredAt ? new Date(item.deliveredAt).toLocaleString('ar-EG') :
-                '';
-                rowsHTML += `
-                    <tr>
-                        <td>${item.fullName}</td>
-                        <td>${item.nationalId}</td>
-                        <td>${item.phone}</td>
-                        <td>${item.socialStatus}</td>
-                        <td>${item.childrenCount}</td>
-                        <td>${badgesHTML}</td>
-                        <td>${deliveredStr} ${dateStr ? '<br/><small>' + dateStr + '</small>' : ''}</td>
-                    </tr>`;
-            });
-
-            const htmlContent = `
-                <html dir="rtl" lang="ar">
-                <head><meta charset="UTF-8"><style>
+            // Build simplified printable table
+            let printHTML = `
+                <html dir="rtl"><head><meta charset="UTF-8"><style>
                     body{font-family:'Cairo',sans-serif;direction:rtl;padding:20px;}
-                    h2{color:#005a36;text-align:center;}
-                    table{width:100%;border-collapse:collapse;margin-top:15px;}
-                    th,td{border:1px solid #ccc;padding:8px;text-align:right;font-size:13px;}
+                    h2{color:#005a36;text-align:center;margin-bottom:10px;}
+                    table{width:100%;border-collapse:collapse;margin-top:10px;}
+                    th,td{border:1px solid #333;padding:8px;text-align:right;font-size:13px;}
                     th{background:#005a36;color:#fff;}
-    </style></head>
-    <body>
+    </style></head><body>
         <h2>تقرير لجنة زكاة الكوم الطويل</h2>
-        <p>تاريخ التصدير: ${new Date().toLocaleDateString('ar-EG', dateOptions)}</p>
-        <table><thead><tr><th>الاسم</th><th>الرقم القومي</th><th>الهاتف</th><th>الحالة</th><th>الأطفال</th><th>الدعم</th><th>التسليم</th></tr></thead><tbody>${rowsHTML}</tbody></table>
-    </body>
-    </html>`;
-
+        <p style="text-align:center;">${new Date().toLocaleDateString('ar-EG', dateOptions)}</p>
+        <table><thead><tr><th>م</th><th>الاسم</th><th>الرقم القومي</th><th>الهاتف</th></tr></thead><tbody>`;
+            data.forEach((item, i) => {
+                printHTML +=
+                    `<tr><td>${i + 1}</td><td>${item.fullName}</td><td>${item.nationalId}</td><td>${item.phone}</td></tr>`;
+});
+const htmlContent = `
+<html dir="rtl" lang="ar">
+<head><meta charset="UTF-8"><style>
+body{font-family:'Cairo',sans-serif;direction:rtl;padding:20px;}
+h2{color:#005a36;text-align:center;}
+table{width:100%;border-collapse:collapse;margin-top:15px;}
+th,td{border:1px solid #ccc;padding:8px;text-align:right;font-size:13px;}
+th{background:#005a36;color:#fff;}
+</style></head>
+<body>
+<h2>تقرير لجنة زكاة الكوم الطويل</h2>
+<p>تاريخ التصدير: ${new Date().toLocaleDateString('ar-EG', dateOptions)}</p>
+<table><thead><tr><th>م</th><th>الاسم</th><th>الرقم القومي</th><th>الهاتف</th></tr></thead><tbody>${rowsHTML}</tbody></table>
+</body></html>`;
 const blob = new Blob([htmlContent], { type: 'application/msword;charset=utf-8;' });
 const url = URL.createObjectURL(blob);
 const link = document.createElement('a');
@@ -1673,10 +1794,6 @@ link.download = 'تقرير_زكاة_الكوم_الطويل.doc';
 link.click();
 URL.revokeObjectURL(url);
 };
-
-window.exportPDF = window.exportPDF;
-window.exportExcel = window.exportExcel;
-window.exportWord = window.exportWord;
 </script>
 </body>
 </html>
