@@ -484,39 +484,14 @@
             white-space: nowrap;
             letter-spacing: 0.2px;
         }
-        .badge-food {
-            background: #fff3cd;
-            color: #856404;
-        }
-        .badge-medical {
-            background: #d1ecf1;
-            color: #0c5460;
-        }
-        .badge-orphan {
-            background: #fce4ec;
-            color: #880e4f;
-        }
-        .badge-cash {
-            background: #d4edda;
-            color: #155724;
-        }
-        .badge-water {
-            background: #e0f0ff;
-            color: #004085;
-        }
-        .badge-other {
-            background: #e8daef;
-            color: #4a235a;
-        }
-        .badge-sponsored {
-            background: #ffe0b2;
-            color: #5d3a00;
-        }
-        .badge-area {
-            background: #e8e8e8;
-            color: #333;
-            font-weight: 700;
-        }
+        .badge-food { background: #fff3cd; color: #856404; }
+        .badge-medical { background: #d1ecf1; color: #0c5460; }
+        .badge-orphan { background: #fce4ec; color: #880e4f; }
+        .badge-cash { background: #d4edda; color: #155724; }
+        .badge-water { background: #e0f0ff; color: #004085; }
+        .badge-other { background: #e8daef; color: #4a235a; }
+        .badge-sponsored { background: #ffe0b2; color: #5d3a00; }
+        .badge-area { background: #e8e8e8; color: #333; font-weight: 700; }
 
         /* Action buttons */
         .action-btns {
@@ -541,28 +516,14 @@
             font-weight: 600;
             font-size: 0.78rem;
         }
-        .btn-icon:hover {
-            transform: scale(1.08);
-        }
-        .btn-delete {
-            color: var(--danger);
-        }
-        .btn-delete:hover {
-            background: rgba(220, 53, 69, 0.08);
-            border-radius: 6px;
-        }
-        .btn-edit {
-            color: var(--secondary-color);
-        }
-        .btn-edit:hover {
-            background: rgba(212, 160, 23, 0.08);
-            border-radius: 6px;
-        }
+        .btn-icon:hover { transform: scale(1.08); }
+        .btn-delete { color: var(--danger); }
+        .btn-delete:hover { background: rgba(220, 53, 69, 0.08); border-radius: 6px; }
+        .btn-edit { color: var(--secondary-color); }
+        .btn-edit:hover { background: rgba(212, 160, 23, 0.08); border-radius: 6px; }
 
         /* ========== AREA SCREEN ========== */
-        #areaScreen {
-            display: none;
-        }
+        #areaScreen { display: none; }
         .area-cards {
             display: flex;
             gap: 20px;
@@ -589,12 +550,7 @@
             transform: translateY(-5px);
             box-shadow: 0 10px 25px rgba(0,0,0,0.1);
         }
-        .area-card i {
-            font-size: 2.5rem;
-            color: var(--secondary-color);
-            margin-bottom: 10px;
-            display: block;
-        }
+        .area-card i { font-size: 2.5rem; color: var(--secondary-color); margin-bottom: 10px; display: block; }
         .back-btn {
             margin: 20px 4%;
             padding: 10px 20px;
@@ -611,75 +567,32 @@
             gap: 8px;
             transition: all var(--transition);
         }
-        .back-btn:hover {
-            opacity: 0.9;
-        }
+        .back-btn:hover { opacity: 0.9; }
 
         /* ========== MODALS ========== */
         .modal {
             display: none;
             position: fixed;
             z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.8);
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.8);
             justify-content: center;
             align-items: center;
             backdrop-filter: blur(4px);
             animation: fadeIn 0.25s ease;
         }
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-        .modal-content {
-            max-width: 90%;
-            max-height: 90%;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            animation: zoomIn 0.3s ease;
-        }
-        @keyframes zoomIn {
-            from {
-                transform: scale(0.8);
-                opacity: 0;
-            }
-            to {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-        .close-modal {
-            position: absolute;
-            top: 16px;
-            right: 32px;
-            color: #fff;
-            font-size: 38px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: color var(--transition);
-            z-index: 1001;
-        }
-        .close-modal:hover {
-            color: var(--secondary-color);
-        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-content { max-width: 90%; max-height: 90%; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: zoomIn 0.3s ease; }
+        @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .close-modal { position: absolute; top: 16px; right: 32px; color: #fff; font-size: 38px; font-weight: bold; cursor: pointer; transition: color var(--transition); z-index: 1001; }
+        .close-modal:hover { color: var(--secondary-color); }
 
-        /* Edit Modal */
         .edit-modal-overlay {
             display: none;
             position: fixed;
             z-index: 999;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.7);
             justify-content: center;
             align-items: center;
             backdrop-filter: blur(3px);
@@ -695,331 +608,78 @@
             max-width: 650px;
             max-height: 85vh;
             overflow-y: auto;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
             animation: slideUp 0.3s ease;
             position: relative;
         }
-        @keyframes slideUp {
-            from {
-                transform: translateY(30px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
+        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
         .close-edit-modal {
             position: sticky;
-            top: 0;
-            float: left;
-            font-size: 28px;
-            font-weight: bold;
-            cursor: pointer;
-            color: var(--text-light);
+            top: 0; float: left;
+            font-size: 28px; font-weight: bold;
+            cursor: pointer; color: var(--text-light);
             transition: color var(--transition);
             z-index: 10;
             background: var(--card-bg);
             border-radius: 50%;
-            width: 36px;
-            height: 36px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 36px; height: 36px;
+            display: flex; align-items: center; justify-content: center;
         }
-        .close-edit-modal:hover {
-            color: var(--danger);
-        }
-        .edit-modal-content h2 {
-            color: var(--primary-color);
-            margin-bottom: 14px;
-            font-size: 1.1rem;
-            padding-right: 4px;
-        }
-        .edit-modal-content .form-grid {
-            gap: 10px;
-        }
-        .edit-modal-content .btn-submit {
-            padding: 11px;
-            font-size: 0.95rem;
-        }
-
-        /* ========== PRINT STYLES ========== */
-        @media print {
-            body {
-                background: #fff !important;
-                color: #000 !important;
-                font-size: 12px;
-            }
-            header,
-            .dashboard,
-            .form-panel,
-            .controls-panel,
-            .export-btns,
-            .action-btns,
-            .btn-icon,
-            .btn-submit,
-            .header-actions,
-            #imageModal,
-            .edit-modal-overlay,
-            .modal,
-            #areaScreen,
-            .back-btn,
-            #printTitle {
-                display: none !important;
-            }
-            .table-container {
-                box-shadow: none !important;
-                border-radius: 0 !important;
-                overflow: visible !important;
-                background: #fff !important;
-            }
-            table {
-                min-width: auto !important;
-                font-size: 11px !important;
-                border: 1px solid #000 !important;
-            }
-            th {
-                background: #005a36 !important;
-                color: #fff !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-            th,
-            td {
-                padding: 6px 8px !important;
-                border: 1px solid #ccc !important;
-                color: #000 !important;
-            }
-            .badge {
-                border: 1px solid #999 !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-            .container {
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-            @page {
-                margin: 1cm;
-                size: A4 landscape;
-            }
-        }
+        .close-edit-modal:hover { color: var(--danger); }
+        .edit-modal-content h2 { color: var(--primary-color); margin-bottom: 14px; font-size: 1.1rem; padding-right: 4px; }
+        .edit-modal-content .form-grid { gap: 10px; }
+        .edit-modal-content .btn-submit { padding: 11px; font-size: 0.95rem; }
 
         /* ========== RESPONSIVE ========== */
         @media (max-width: 768px) {
-            header {
-                padding: 8px 3%;
-                gap: 6px;
-            }
-            .logo-img {
-                width: 42px;
-                height: 42px;
-            }
-            .header-title h1 {
-                font-size: 1rem;
-            }
-            .header-title p {
-                font-size: 0.7rem;
-            }
-            .date-span {
-                font-size: 0.68rem;
-            }
-            .header-actions button {
-                width: 34px;
-                height: 34px;
-                font-size: 0.85rem;
-            }
-            .btn-areas {
-                padding: 0 12px !important;
-                font-size: 0.75rem !important;
-            }
-
-            .dashboard {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 10px;
-                padding: 14px 3%;
-            }
-            .stat-card {
-                padding: 12px 14px;
-                gap: 8px;
-                border-radius: 10px;
-            }
-            .stat-icon {
-                font-size: 1.5rem;
-            }
-            .stat-info h3 {
-                font-size: 1.2rem;
-            }
-            .stat-info p {
-                font-size: 0.7rem;
-            }
-
-            .container {
-                padding: 0 3%;
-                margin-bottom: 16px;
-            }
-            .form-panel {
-                padding: 16px 12px;
-                border-radius: 10px;
-            }
-            .form-grid {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
-            .checkbox-list {
-                gap: 6px 10px;
-            }
-            .checkbox-item {
-                font-size: 0.78rem;
-                padding: 3px 6px;
-            }
-            .btn-submit {
-                font-size: 0.9rem;
-                padding: 11px;
-            }
-
-            .controls-panel {
-                gap: 8px;
-            }
-            .search-box {
-                flex: 1 1 100%;
-                min-width: auto;
-            }
-            .filter-box {
-                flex: 1 1 45%;
-                min-width: 120px;
-            }
-            .export-btns {
-                flex: 1 1 100%;
-                justify-content: flex-start;
-                gap: 4px;
-            }
-            .btn-export {
-                font-size: 0.72rem;
-                padding: 7px 10px;
-                gap: 4px;
-            }
-
-            /* Mobile table cards */
-            .table-container {
-                border-radius: 10px;
-            }
-            table,
-            thead,
-            tbody,
-            th,
-            td,
-            tr {
-                display: block;
-            }
-            thead tr {
-                position: absolute;
-                top: -9999px;
-                left: -9999px;
-            }
-            tr {
-                border: 1px solid var(--border-color);
-                margin-bottom: 12px;
-                border-radius: 10px;
-                padding: 10px 12px;
-                background: var(--card-bg);
-                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-            }
-            td {
-                border: none;
-                position: relative;
-                padding: 7px 8px 7px 8px;
-                text-align: left;
-                border-bottom: 1px solid var(--border-color);
-                font-size: 0.8rem;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 8px;
-                flex-wrap: wrap;
-            }
-            td:last-child {
-                border-bottom: none;
-                text-align: center;
-                justify-content: center;
-            }
-            td:before {
-                content: attr(data-label);
-                font-weight: 700;
-                text-align: right;
-                color: var(--primary-color);
-                font-size: 0.72rem;
-                flex-shrink: 0;
-                min-width: 70px;
-            }
-            .action-btns {
-                justify-content: center;
-                margin-top: 4px;
-                gap: 8px;
-            }
-            .badge {
-                font-size: 0.65rem;
-                padding: 2px 7px;
-            }
-            .edit-modal-content {
-                max-width: 95%;
-                padding: 14px 10px;
-                max-height: 90vh;
-                border-radius: 10px;
-            }
-            .edit-modal-content h2 {
-                font-size: 1rem;
-            }
-            .close-edit-modal {
-                font-size: 24px;
-                width: 30px;
-                height: 30px;
-            }
-            .area-card {
-                padding: 20px 25px;
-                font-size: 1.1rem;
-                min-width: 120px;
-            }
-            .area-card i {
-                font-size: 2rem;
-            }
+            header { padding: 8px 3%; gap: 6px; }
+            .logo-img { width: 42px; height: 42px; }
+            .header-title h1 { font-size: 1rem; }
+            .header-title p { font-size: 0.7rem; }
+            .date-span { font-size: 0.68rem; }
+            .header-actions button { width: 34px; height: 34px; font-size: 0.85rem; }
+            .btn-areas { padding: 0 12px !important; font-size: 0.75rem !important; }
+            .dashboard { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 14px 3%; }
+            .stat-card { padding: 12px 14px; gap: 8px; border-radius: 10px; }
+            .stat-icon { font-size: 1.5rem; }
+            .stat-info h3 { font-size: 1.2rem; }
+            .stat-info p { font-size: 0.7rem; }
+            .container { padding: 0 3%; margin-bottom: 16px; }
+            .form-panel { padding: 16px 12px; border-radius: 10px; }
+            .form-grid { grid-template-columns: 1fr; gap: 10px; }
+            .checkbox-list { gap: 6px 10px; }
+            .checkbox-item { font-size: 0.78rem; padding: 3px 6px; }
+            .btn-submit { font-size: 0.9rem; padding: 11px; }
+            .controls-panel { gap: 8px; }
+            .search-box { flex: 1 1 100%; min-width: auto; }
+            .filter-box { flex: 1 1 45%; min-width: 120px; }
+            .export-btns { flex: 1 1 100%; justify-content: flex-start; gap: 4px; }
+            .btn-export { font-size: 0.72rem; padding: 7px 10px; gap: 4px; }
+            .table-container { border-radius: 10px; }
+            table, thead, tbody, th, td, tr { display: block; }
+            thead tr { position: absolute; top: -9999px; left: -9999px; }
+            tr { border: 1px solid var(--border-color); margin-bottom: 12px; border-radius: 10px; padding: 10px 12px; background: var(--card-bg); box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+            td { border: none; padding: 7px 8px; text-align: left; border-bottom: 1px solid var(--border-color); font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+            td:last-child { border-bottom: none; text-align: center; justify-content: center; }
+            td:before { content: attr(data-label); font-weight: 700; color: var(--primary-color); font-size: 0.72rem; flex-shrink: 0; min-width: 70px; }
+            .action-btns { justify-content: center; margin-top: 4px; gap: 8px; }
+            .badge { font-size: 0.65rem; padding: 2px 7px; }
+            .edit-modal-content { max-width: 95%; padding: 14px 10px; max-height: 90vh; border-radius: 10px; }
+            .edit-modal-content h2 { font-size: 1rem; }
+            .close-edit-modal { font-size: 24px; width: 30px; height: 30px; }
+            .area-card { padding: 20px 25px; font-size: 1.1rem; min-width: 120px; }
+            .area-card i { font-size: 2rem; }
         }
-
         @media (max-width: 400px) {
-            .dashboard {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 8px;
-                padding: 10px 2%;
-            }
-            .stat-card {
-                padding: 10px;
-                gap: 6px;
-            }
-            .stat-icon {
-                font-size: 1.3rem;
-            }
-            .stat-info h3 {
-                font-size: 1.1rem;
-            }
-            .stat-info p {
-                font-size: 0.65rem;
-            }
-            .checkbox-item {
-                font-size: 0.72rem;
-            }
-            td {
-                font-size: 0.73rem;
-                padding: 5px 6px;
-            }
-            td:before {
-                font-size: 0.68rem;
-                min-width: 55px;
-            }
-            .btn-export {
-                font-size: 0.68rem;
-                padding: 6px 8px;
-            }
+            .dashboard { gap: 8px; padding: 10px 2%; }
+            .stat-card { padding: 10px; gap: 6px; }
+            .stat-icon { font-size: 1.3rem; }
+            .stat-info h3 { font-size: 1.1rem; }
+            .stat-info p { font-size: 0.65rem; }
+            .checkbox-item { font-size: 0.72rem; }
+            td { font-size: 0.73rem; padding: 5px 6px; }
+            td:before { font-size: 0.68rem; min-width: 55px; }
+            .btn-export { font-size: 0.68rem; padding: 6px 8px; }
         }
     </style>
 </head>
@@ -1088,9 +748,9 @@
                     <label>المنطقة (اختياري)</label>
                     <select id="editArea">
                         <option value="">-- بدون منطقة --</option>
-                        <option value="أشرف">أشرف</option>
-                        <option value="عصام">عصام</option>
-                        <option value="حسام">حسام</option>
+                        <option value="أشرف (البحري)">أشرف (البحري)</option>
+                        <option value="عصام (أبو بكر)">عصام (أبو بكر)</option>
+                        <option value="حسام (بيت المال)">حسام (بيت المال)</option>
                     </select>
                 </div>
                 <div class="checkbox-group-full">
@@ -1118,31 +778,19 @@
         <div class="dashboard">
             <div class="stat-card">
                 <div class="stat-icon"><i class="fas fa-users"></i></div>
-                <div class="stat-info">
-                    <h3 id="totalCases">0</h3>
-                    <p>إجمالي الحالات</p>
-                </div>
+                <div class="stat-info"><h3 id="totalCases">0</h3><p>إجمالي الحالات</p></div>
             </div>
             <div class="stat-card">
                 <div class="stat-icon"><i class="fas fa-box-open"></i></div>
-                <div class="stat-info">
-                    <h3 id="totalBoxes">0</h3>
-                    <p>كراتين الطعام</p>
-                </div>
+                <div class="stat-info"><h3 id="totalBoxes">0</h3><p>كراتين الطعام</p></div>
             </div>
             <div class="stat-card">
                 <div class="stat-icon"><i class="fas fa-pills"></i></div>
-                <div class="stat-info">
-                    <h3 id="totalMedical">0</h3>
-                    <p>مستحقي العلاج</p>
-                </div>
+                <div class="stat-info"><h3 id="totalMedical">0</h3><p>مستحقي العلاج</p></div>
             </div>
             <div class="stat-card">
                 <div class="stat-icon"><i class="fas fa-child"></i></div>
-                <div class="stat-info">
-                    <h3 id="totalChildren">0</h3>
-                    <p>إجمالي الأولاد</p>
-                </div>
+                <div class="stat-info"><h3 id="totalChildren">0</h3><p>إجمالي الأولاد</p></div>
             </div>
         </div>
 
@@ -1185,9 +833,9 @@
                         <label>المنطقة (اختياري)</label>
                         <select id="area">
                             <option value="">-- بدون منطقة --</option>
-                            <option value="أشرف">أشرف</option>
-                            <option value="عصام">عصام</option>
-                            <option value="حسام">حسام</option>
+                            <option value="أشرف (البحري)">أشرف (البحري)</option>
+                            <option value="عصام (أبو بكر)">عصام (أبو بكر)</option>
+                            <option value="حسام (بيت المال)">حسام (بيت المال)</option>
                         </select>
                     </div>
                     <div class="checkbox-group-full">
@@ -1231,16 +879,16 @@
                 <div class="filter-box">
                     <select id="filterArea">
                         <option value="الكل">كل المناطق</option>
-                        <option value="أشرف">أشرف</option>
-                        <option value="عصام">عصام</option>
-                        <option value="حسام">حسام</option>
+                        <option value="أشرف (البحري)">أشرف (البحري)</option>
+                        <option value="عصام (أبو بكر)">عصام (أبو بكر)</option>
+                        <option value="حسام (بيت المال)">حسام (بيت المال)</option>
                         <option value="بدون">بدون منطقة</option>
                     </select>
                 </div>
                 <div class="export-btns">
-                    <button class="btn-export pdf-btn" onclick="exportPDF()" title="طباعة / حفظ PDF"><i class="fas fa-file-pdf"></i> PDF</button>
-                    <button class="btn-export excel-btn" onclick="exportExcel()" title="تصدير Excel"><i class="fas fa-file-excel"></i> Excel</button>
-                    <button class="btn-export word-btn" onclick="exportWord()" title="تصدير Word"><i class="fas fa-file-word"></i> Word</button>
+                    <button class="btn-export pdf-btn" id="exportPDFBtn"><i class="fas fa-file-pdf"></i> PDF</button>
+                    <button class="btn-export excel-btn" id="exportExcelBtn"><i class="fas fa-file-excel"></i> Excel</button>
+                    <button class="btn-export word-btn" id="exportWordBtn"><i class="fas fa-file-word"></i> Word</button>
                 </div>
             </div>
 
@@ -1272,14 +920,14 @@
         <button class="back-btn" id="backToMainBtn"><i class="fas fa-arrow-right"></i> العودة للرئيسية</button>
         <h2 style="text-align:center; color:var(--primary-color); margin-top:10px;">اختر المنطقة لعرض الحالات</h2>
         <div class="area-cards">
-            <div class="area-card" data-area="أشرف">
-                <i class="fas fa-user"></i> أشرف
+            <div class="area-card" data-area="أشرف (البحري)">
+                <i class="fas fa-user"></i> أشرف (البحري)
             </div>
-            <div class="area-card" data-area="عصام">
-                <i class="fas fa-user"></i> عصام
+            <div class="area-card" data-area="عصام (أبو بكر)">
+                <i class="fas fa-user"></i> عصام (أبو بكر)
             </div>
-            <div class="area-card" data-area="حسام">
-                <i class="fas fa-user"></i> حسام
+            <div class="area-card" data-area="حسام (بيت المال)">
+                <i class="fas fa-user"></i> حسام (بيت المال)
             </div>
         </div>
         <div class="container" id="areaTableContainer" style="display:none;">
@@ -1312,19 +960,7 @@
     <!-- ==================== FIREBASE & SCRIPTS ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import {
-            getFirestore,
-            collection,
-            addDoc,
-            onSnapshot,
-            query,
-            orderBy,
-            deleteDoc,
-            doc,
-            updateDoc,
-            getDocs,
-            where
-        } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, deleteDoc, doc, updateDoc, getDocs, where } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAhs6Qqzu8fzQOzOoZkUOCnNJ-0TWUP8S4",
@@ -1378,7 +1014,6 @@
             document.body.classList.toggle('dark-mode');
             updateDarkModeButton();
         });
-
         function updateDarkModeButton() {
             if (document.body.classList.contains('dark-mode')) {
                 darkModeBtn.innerHTML = '<i class="fas fa-sun"></i>';
@@ -1392,9 +1027,7 @@
         // ========== REFRESH BUTTON ==========
         refreshBtn.addEventListener('click', () => {
             refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
-            setTimeout(() => {
-                refreshBtn.innerHTML = '<i class="fas fa-sync-alt"></i>';
-            }, 800);
+            setTimeout(() => { refreshBtn.innerHTML = '<i class="fas fa-sync-alt"></i>'; }, 800);
         });
 
         // ========== NAVIGATION (Areas <-> Main) ==========
@@ -1404,19 +1037,16 @@
             areaTableContainer.style.display = 'none';
             currentAreaView = null;
         });
-
         backToMainBtn.addEventListener('click', () => {
             areaScreen.style.display = 'none';
             mainScreen.style.display = 'block';
             currentAreaView = null;
         });
-
         logoContainer.addEventListener('click', () => {
             areaScreen.style.display = 'none';
             mainScreen.style.display = 'block';
             currentAreaView = null;
         });
-
         areaCards.forEach(card => {
             card.addEventListener('click', () => {
                 const area = card.getAttribute('data-area');
@@ -1431,8 +1061,7 @@
             const filtered = allCases.filter(item => item.area === area);
             areaTableBody.innerHTML = '';
             if (filtered.length === 0) {
-                areaTableBody.innerHTML =
-                    `<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--text-light);">لا توجد حالات في هذه المنطقة</td></tr>`;
+                areaTableBody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--text-light);">لا توجد حالات في هذه المنطقة</td></tr>`;
                 return;
             }
             filtered.forEach((item, index) => {
@@ -1445,9 +1074,7 @@
                     'وصلات مياه': 'badge-water',
                     'مساعدات أخرى': 'badge-other',
                 };
-                const badgesHTML = (item.supportTypes || []).map(t =>
-                    `<span class="badge ${badgeColors[t] || 'badge-other'}">${t}</span>`
-                ).join(' ');
+                const badgesHTML = (item.supportTypes || []).map(t => `<span class="badge ${badgeColors[t] || 'badge-other'}">${t}</span>`).join(' ');
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td data-label="م"><span class="row-number">${index + 1}</span></td>
@@ -1469,26 +1096,13 @@
             imageModal.style.display = "flex";
             modalImg.src = this.src;
         };
-        closeImageModal.onclick = function() {
-            imageModal.style.display = "none";
-        };
-        imageModal.onclick = function(e) {
-            if (e.target !== modalImg) {
-                imageModal.style.display = "none";
-            }
-        };
+        closeImageModal.onclick = function() { imageModal.style.display = "none"; };
+        imageModal.onclick = function(e) { if (e.target !== modalImg) imageModal.style.display = "none"; };
 
         // ========== EDIT MODAL ==========
         closeEditModalBtn.onclick = function() { editModal.style.display = 'none'; };
-        editModal.onclick = function(e) {
-            if (e.target === editModal) editModal.style.display = 'none';
-        };
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                editModal.style.display = 'none';
-                imageModal.style.display = 'none';
-            }
-        });
+        editModal.onclick = function(e) { if (e.target === editModal) editModal.style.display = 'none'; };
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { editModal.style.display = 'none'; imageModal.style.display = 'none'; } });
 
         // ========== ADD CASE FORM ==========
         form.addEventListener('submit', async (e) => {
@@ -1523,7 +1137,6 @@
             try {
                 const q = query(casesCollection, where("nationalId", "==", newCase.nationalId));
                 const querySnapshot = await getDocs(q);
-
                 if (!querySnapshot.empty) {
                     alert('⚠️ عذراً! هذا الرقم القومي مسجل بالفعل في المنظومة.');
                 } else {
@@ -1551,8 +1164,7 @@
 
             const caseId = document.getElementById('editCaseId').value;
             const supportTypes = [];
-            document.querySelectorAll('.edit-support-checkbox:checked').forEach(cb => supportTypes.push(cb
-            .value));
+            document.querySelectorAll('.edit-support-checkbox:checked').forEach(cb => supportTypes.push(cb.value));
 
             if (supportTypes.length === 0) {
                 alert('⚠️ يرجى اختيار نوع دعم واحد على الأقل.');
@@ -1589,19 +1201,10 @@
         const qDB = query(casesCollection, orderBy("fullName", "asc"));
         onSnapshot(qDB, (snapshot) => {
             allCases = [];
-            let totalBoxes = 0;
-            let totalMedical = 0;
-            let totalChildren = 0;
-
+            let totalBoxes = 0, totalMedical = 0, totalChildren = 0;
             snapshot.forEach((docSnap) => {
                 const data = docSnap.data();
-                let types = [];
-                if (data.supportTypes && Array.isArray(data.supportTypes)) {
-                    types = data.supportTypes;
-                } else if (data.supportType && typeof data.supportType === 'string') {
-                    types = [data.supportType];
-                }
-
+                let types = data.supportTypes || (data.supportType ? [data.supportType] : []);
                 const item = {
                     id: docSnap.id,
                     ...data,
@@ -1610,21 +1213,16 @@
                     husbandName: data.husbandName || ''
                 };
                 allCases.push(item);
-
                 if (types.includes('كرتونة بنك الطعام')) totalBoxes++;
                 if (types.includes('علاج شهري')) totalMedical++;
                 totalChildren += (data.childrenCount || 0);
             });
-
             document.getElementById('totalCases').innerText = allCases.length;
             document.getElementById('totalBoxes').innerText = totalBoxes;
             document.getElementById('totalMedical').innerText = totalMedical;
             document.getElementById('totalChildren').innerText = totalChildren;
-
             filterData();
-            if (currentAreaView) {
-                renderAreaTable(currentAreaView);
-            }
+            if (currentAreaView) renderAreaTable(currentAreaView);
         });
 
         // ========== FILTER & RENDER ==========
@@ -1636,39 +1234,24 @@
             const searchVal = searchInput.value.toLowerCase().trim();
             const filterVal = filterSupport.value;
             const areaVal = filterArea.value;
-
             currentFilteredData = allCases.filter(item => {
-                const matchSearch = item.fullName.toLowerCase().includes(searchVal) ||
-                    item.nationalId.includes(searchVal);
-                const matchFilter = filterVal === 'الكل' || (item.supportTypes && item.supportTypes.includes(
-                    filterVal));
+                const matchSearch = item.fullName.toLowerCase().includes(searchVal) || item.nationalId.includes(searchVal);
+                const matchFilter = filterVal === 'الكل' || (item.supportTypes && item.supportTypes.includes(filterVal));
                 let matchArea = true;
-                if (areaVal === 'بدون') {
-                    matchArea = !item.area || item.area === '';
-                } else if (areaVal !== 'الكل') {
-                    matchArea = item.area === areaVal;
-                }
+                if (areaVal === 'بدون') matchArea = !item.area || item.area === '';
+                else if (areaVal !== 'الكل') matchArea = item.area === areaVal;
                 return matchSearch && matchFilter && matchArea;
             });
             renderTable(currentFilteredData);
         }
 
-        // ========== RENDER TABLE ==========
         function renderTable(dataArray) {
             tableBody.innerHTML = '';
             if (dataArray.length === 0) {
-                tableBody.innerHTML = `
-                    <tr>
-                        <td colspan="10" style="text-align:center;padding:30px;color:var(--text-light);font-size:0.9rem;">
-                            <i class="fas fa-info-circle"></i> لا توجد بيانات مطابقة
-                        </td>
-                    </tr>`;
+                tableBody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:30px;color:var(--text-light);"><i class="fas fa-info-circle"></i> لا توجد بيانات مطابقة</td></tr>`;
                 return;
             }
-
             dataArray.forEach((item, index) => {
-                const tr = document.createElement('tr');
-
                 const badgeColors = {
                     'كرتونة بنك الطعام': 'badge-food',
                     'علاج شهري': 'badge-medical',
@@ -1678,13 +1261,9 @@
                     'وصلات مياه': 'badge-water',
                     'مساعدات أخرى': 'badge-other',
                 };
-                const badgesHTML = (item.supportTypes || []).map(t =>
-                    `<span class="badge ${badgeColors[t] || 'badge-other'}">${t}</span>`
-                ).join(' ');
-                const areaBadge = item.area ?
-                    `<span class="badge badge-area">${item.area}</span>` :
-                    '<span style="color:var(--text-light);font-size:0.7rem;">-</span>';
-
+                const badgesHTML = (item.supportTypes || []).map(t => `<span class="badge ${badgeColors[t] || 'badge-other'}">${t}</span>`).join(' ');
+                const areaBadge = item.area ? `<span class="badge badge-area">${item.area}</span>` : '<span style="color:var(--text-light);font-size:0.7rem;">-</span>';
+                const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td data-label="م"><span class="row-number">${index + 1}</span></td>
                     <td data-label="الاسم">${item.fullName}</td>
@@ -1696,10 +1275,12 @@
                     <td data-label="المنطقة">${areaBadge}</td>
                     <td data-label="نوع الدعم"><div class="badge-container">${badgesHTML}</div></td>
                     <td data-label="إجراءات" class="action-btns">
-                        <button class="btn-icon btn-edit" onclick="editCase('${item.id}')" title="تعديل"><i class="fas fa-edit"></i> تعديل</button>
-                        <button class="btn-icon btn-delete" onclick="deleteCase('${item.id}')" title="حذف"><i class="fas fa-trash"></i> حذف</button>
+                        <button class="btn-icon btn-edit" id="editBtn_${item.id}"><i class="fas fa-edit"></i> تعديل</button>
+                        <button class="btn-icon btn-delete" id="deleteBtn_${item.id}"><i class="fas fa-trash"></i> حذف</button>
                     </td>
                 `;
+                tr.querySelector(`#editBtn_${item.id}`).addEventListener('click', () => editCase(item.id));
+                tr.querySelector(`#deleteBtn_${item.id}`).addEventListener('click', () => deleteCase(item.id));
                 tableBody.appendChild(tr);
             });
         }
@@ -1707,22 +1288,13 @@
         // ========== ACTIONS ==========
         window.deleteCase = async (id) => {
             if (confirm('هل أنت متأكد من حذف هذه الحالة نهائياً؟\nلا يمكن التراجع عن هذا الإجراء.')) {
-                try {
-                    await deleteDoc(doc(db, "cases", id));
-                } catch (error) {
-                    console.error("Error deleting: ", error);
-                    alert('حدث خطأ أثناء الحذف.');
-                }
+                try { await deleteDoc(doc(db, "cases", id)); } catch (error) { alert('حدث خطأ أثناء الحذف.'); }
             }
         };
 
         window.editCase = (id) => {
             const caseData = allCases.find(c => c.id === id);
-            if (!caseData) {
-                alert('لم يتم العثور على بيانات الحالة.');
-                return;
-            }
-
+            if (!caseData) { alert('لم يتم العثور على بيانات الحالة.'); return; }
             document.getElementById('editCaseId').value = caseData.id;
             document.getElementById('editFullName').value = caseData.fullName || '';
             document.getElementById('editHusbandName').value = caseData.husbandName || '';
@@ -1731,69 +1303,92 @@
             document.getElementById('editChildrenCount').value = caseData.childrenCount || 0;
             document.getElementById('editSocialStatus').value = caseData.socialStatus || 'أرملة';
             document.getElementById('editArea').value = caseData.area || '';
-
             document.querySelectorAll('.edit-support-checkbox').forEach(cb => cb.checked = false);
-            if (caseData.supportTypes && Array.isArray(caseData.supportTypes)) {
+            if (caseData.supportTypes) {
                 document.querySelectorAll('.edit-support-checkbox').forEach(cb => {
-                    if (caseData.supportTypes.includes(cb.value)) {
-                        cb.checked = true;
-                    }
+                    if (caseData.supportTypes.includes(cb.value)) cb.checked = true;
                 });
             }
-
             editModal.style.display = 'flex';
             document.getElementById('editFullName').focus();
         };
 
-        // ========== EXPORT FUNCTIONS (رقم مسلسل + اسم + رقم قومي + هاتف فقط) ==========
-        function getExportData() {
-            return currentFilteredData;
+        // ========== EXPORT FUNCTIONS (رقم مسلسل + اسم + رقم قومي + هاتف) ==========
+        function getExportData() { return currentFilteredData; }
+
+        // استخدام window.open مع محتوى ثم طباعة (PDF)
+        function exportPDF() {
+            const data = getExportData();
+            if (data.length === 0) { alert('لا توجد بيانات لطباعتها.'); return; }
+            let html = `<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><style>
+                body{font-family:'Cairo',sans-serif;direction:rtl;padding:20px;}
+                h2{color:#005a36;text-align:center;margin-bottom:10px;}
+                table{width:100%;border-collapse:collapse;margin-top:10px;}
+                th,td{border:1px solid #333;padding:8px;text-align:right;font-size:13px;}
+                th{background:#005a36;color:#fff;}
+            </style></head><body>
+            <h2>تقرير لجنة زكاة الكوم الطويل</h2>
+            <p style="text-align:center;">${new Date().toLocaleDateString('ar-EG', dateOptions)}</p>
+            <table><thead><tr><th>م</th><th>الاسم</th><th>الرقم القومي</th><th>الهاتف</th></tr></thead><tbody>`;
+            data.forEach((item, i) => {
+                html += `<tr><td>${i+1}</td><td>${item.fullName}</td><td>${item.nationalId}</td><td>${item.phone}</td></tr>`;
+            });
+            html += '</tbody></table></body></html>';
+            const w = window.open('', '_blank', 'width=900,height=600');
+            if (!w) { alert('الرجاء السماح بالنوافذ المنبثقة للمتصفح.'); return; }
+            w.document.write(html);
+            w.document.close();
+            w.focus();
+            w.onload = function() { w.print(); w.close(); };
         }
 
-        window.exportPDF = function() {
+        function exportExcel() {
             const data = getExportData();
-            if (data.length === 0) {
-                alert('لا توجد بيانات لطباعتها.');
-                return;
-            }
-            // Build simplified printable table
-            let printHTML = `
-                <html dir="rtl"><head><meta charset="UTF-8"><style>
-                    body{font-family:'Cairo',sans-serif;direction:rtl;padding:20px;}
-                    h2{color:#005a36;text-align:center;margin-bottom:10px;}
-                    table{width:100%;border-collapse:collapse;margin-top:10px;}
-                    th,td{border:1px solid #333;padding:8px;text-align:right;font-size:13px;}
-                    th{background:#005a36;color:#fff;}
-    </style></head><body>
-        <h2>تقرير لجنة زكاة الكوم الطويل</h2>
-        <p style="text-align:center;">${new Date().toLocaleDateString('ar-EG', dateOptions)}</p>
-        <table><thead><tr><th>م</th><th>الاسم</th><th>الرقم القومي</th><th>الهاتف</th></tr></thead><tbody>`;
+            if (data.length === 0) { alert('لا توجد بيانات لتصديرها.'); return; }
+            let csv = '\uFEFFم,الاسم,الرقم القومي,الهاتف\n';
             data.forEach((item, i) => {
-                printHTML +=
-                    `<tr><td>${i + 1}</td><td>${item.fullName}</td><td>${item.nationalId}</td><td>${item.phone}</td></tr>`;
-});
-const htmlContent = `
-<html dir="rtl" lang="ar">
-<head><meta charset="UTF-8"><style>
-body{font-family:'Cairo',sans-serif;direction:rtl;padding:20px;}
-h2{color:#005a36;text-align:center;}
-table{width:100%;border-collapse:collapse;margin-top:15px;}
-th,td{border:1px solid #ccc;padding:8px;text-align:right;font-size:13px;}
-th{background:#005a36;color:#fff;}
-</style></head>
-<body>
-<h2>تقرير لجنة زكاة الكوم الطويل</h2>
-<p>تاريخ التصدير: ${new Date().toLocaleDateString('ar-EG', dateOptions)}</p>
-<table><thead><tr><th>م</th><th>الاسم</th><th>الرقم القومي</th><th>الهاتف</th></tr></thead><tbody>${rowsHTML}</tbody></table>
-</body></html>`;
-const blob = new Blob([htmlContent], { type: 'application/msword;charset=utf-8;' });
-const url = URL.createObjectURL(blob);
-const link = document.createElement('a');
-link.href = url;
-link.download = 'تقرير_زكاة_الكوم_الطويل.doc';
-link.click();
-URL.revokeObjectURL(url);
-};
-</script>
+                csv += `"${i+1}","${item.fullName}","${item.nationalId}","${item.phone}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'تقرير_زكاة_الكوم_الطويل.csv';
+            a.click(); URL.revokeObjectURL(url);
+        }
+
+        function exportWord() {
+            const data = getExportData();
+            if (data.length === 0) { alert('لا توجد بيانات لتصديرها.'); return; }
+            let rows = '';
+            data.forEach((item, i) => {
+                rows += `<tr><td>${i+1}</td><td>${item.fullName}</td><td>${item.nationalId}</td><td>${item.phone}</td></tr>`;
+            });
+            const html = `<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><style>
+                body{font-family:'Cairo',sans-serif;direction:rtl;padding:20px;}
+                h2{color:#005a36;text-align:center;}
+                table{width:100%;border-collapse:collapse;margin-top:15px;}
+                th,td{border:1px solid #ccc;padding:8px;text-align:right;font-size:13px;}
+                th{background:#005a36;color:#fff;}
+            </style></head><body>
+            <h2>تقرير لجنة زكاة الكوم الطويل</h2>
+            <p>تاريخ التصدير: ${new Date().toLocaleDateString('ar-EG', dateOptions)}</p>
+            <table><thead><tr><th>م</th><th>الاسم</th><th>الرقم القومي</th><th>الهاتف</th></tr></thead><tbody>${rows}</tbody></table>
+            </body></html>`;
+            const blob = new Blob([html], { type: 'application/msword;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'تقرير_زكاة_الكوم_الطويل.doc';
+            a.click(); URL.revokeObjectURL(url);
+        }
+
+        // ربط الأزرار بالأحداث مباشرة
+        document.getElementById('exportPDFBtn').addEventListener('click', exportPDF);
+        document.getElementById('exportExcelBtn').addEventListener('click', exportExcel);
+        document.getElementById('exportWordBtn').addEventListener('click', exportWord);
+
+        // تعريض دوال الحذف والتعديل للنطاق العام (لأزرار الجدول)
+        window.deleteCase = deleteCase;
+        window.editCase = editCase;
+    </script>
 </body>
 </html>
