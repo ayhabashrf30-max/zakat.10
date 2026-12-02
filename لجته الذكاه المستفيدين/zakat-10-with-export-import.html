@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة إدارة لجنة زكاة الكوم الطويل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #005a36;
+            --secondary-color: #d4a017;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-dark: #333333;
+            --text-light: #777777;
+            --border-color: #ddd;
+            --danger: #dc3545;
+            --success: #28a745;
+            --border-radius: 12px;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --transition: 0.25s ease;
+        }
+        body.dark-mode {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-dark: #f0f0f0;
+            --text-light: #bbbbbb;
+            --border-color: #333333;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            padding-bottom: 50px;
+            transition: background-color var(--transition), color var(--transition);
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+        header {
+            background-color: var(--card-bg);
+            padding: 10px 4%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--secondary-color);
+            transition: background-color var(--transition);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .logo-img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-color);
+            cursor: pointer;
+            transition: transform var(--transition);
+            flex-shrink: 0;
+        }
+        .logo-img:hover {
+            transform: scale(1.06);
+        }
+        .header-title h1 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            font-weight: 800;
+            line-height: 1.3;
+        }
+        .header-title p {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        .date-span {
+            display: block;
+            color: var(--secondary-color);
+            font-size: 0.75rem;
+            margin-top: 2px;
+            font-weight: 600;
+        }
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+            max-width: 100%;
+        }
+        .header-actions button {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            font-size: 1rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            padding: 0;
+        }
+        .header-actions button:hover {
+            color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            background: rgba(212, 160, 23, 0.06);
+        }
+        .btn-nav {
+            width: auto !important;
+            border-radius: 20px !important;
+            padding: 0 16px !important;
+            font-weight: 700;
+            font-size: 0.85rem !important;
+            gap: 6px;
+        }
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            padding: 22px 4%;
+        }
+        .stat-card {
+            background: var(--card-bg);
+            padding: 16px 18px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-right: 4px solid var(--primary-color);
+            transition: transform var(--transition), background-color var(--transition);
+            cursor: default;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+        .stat-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            flex-shrink: 0;
+        }
+        .stat-info h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .stat-info p {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-light);
+            line-height: 1.3;
+        }
+        .container {
+            padding: 0 4%;
+            margin-bottom: 24px;
+        }
+        .form-panel {
+            background: var(--card-bg);
+            padding: 22px 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: background-color var(--transition);
+        }
+        .section-title {
+            margin-bottom: 16px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .input-group label {
+            font-weight: 600;
+            font-size: 0.82rem;
+            color: var(--text-dark);
+        }
+        .input-group input,
+        .input-group select {
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+        }
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 90, 54, 0.08);
+        }
+        .checkbox-group-full {
+            grid-column: 1 / -1;
+            background: var(--bg-color);
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px dashed var(--border-color);
+        }
+        .checkbox-group-full>label {
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: block;
+            color: var(--primary-color);
+            font-size: 0.85rem;
+        }
+        .checkbox-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-dark);
+            user-select: none;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: background var(--transition);
+            white-space: nowrap;
+        }
+        .checkbox-item:hover {
+            background: rgba(0, 90, 54, 0.05);
+        }
+        .checkbox-item input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .btn-submit {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, var(--primary-color), #003d24);
+            color: white;
+            border: none;
+            padding: 13px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
+            letter-spacing: 0.3px;
+        }
+        .btn-submit:hover {
+            transform: scale(1.015);
+            box-shadow: 0 6px 20px rgba(0, 90, 54, 0.35);
+        }
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .controls-panel {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .search-box {
+            flex: 2;
+            min-width: 180px;
+            position: relative;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 10px 38px 10px 12px;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-dark);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all var(--transition);
+        }
+        .search-box i {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            pointer-events: none;
+        }
+        .filter-box {
+            flex: 1;
+            min-width: 160px;
+        }
+        .filter-box select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-dark);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            transition: all var(--transition);
+        }
+        .export-btns {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+        .btn-export {
+            padding: 9px 14px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-dark);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            font-family: 'Cairo', sans-serif;
+        }
+        .btn-export:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            background: rgba(0, 90, 54, 0.04);
+        }
+        .btn-export i {
+            font-size: 0.9rem;
+        }
+        .table-container {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+            transition: background-color var(--transition);
+            -webkit-overflow-scrolling: touch;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            min-width: 750px;
+            font-size: 0.85rem;
+        }
+        th,
+        td {
+            padding: 11px 12px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-dark);
+            vertical-align: middle;
+        }
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 700;
+            white-space: nowrap;
+            font-size: 0.8rem;
+            letter-spacing: 0.3px;
+            position: sticky;
+            top: 0;
+        }
+        tr {
+            transition: background-color var(--transition);
+        }
+        tr:hover {
+            background-color: rgba(0, 0, 0, 0.025);
+        }
+        body.dark-mode tr:hover {
+            background-color: rgba(255, 255, 255, 0.04);
+        }
+        .row-number {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 26px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .badge-food {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .badge-medical {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        .badge-orphan {
+            background: #fce4ec;
+            color: #880e4f;
+        }
+        .badge-cash {
+            background: #d4edda;
+            color: #155724;
+        }
+        .badge-water {
+            background: #e0f0ff;
+            color: #004085;
+        }
+        .badge-other {
+            background: #e8daef;
+            color: #4a235a;
+        }
+        .badge-sponsored {
+            background: #ffe0b2;
+            color: #5d3a00;
+        }
+        .badge-area {
+            background: #e8e8e8;
+            color: #333;
+            font-weight: 700;
+        }
+        .action-btns {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .btn-icon {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all var(--transition);
+            padding: 6px 8px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            color: var(--text-dark);
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 0.78rem;
+        }
+        .btn-icon:hover {
+            transform: scale(1.08);
+        }
+        .btn-delete {
+            color: var(--danger);
+        }
+        .btn-delete:hover {
+            background: rgba(220, 53, 69, 0.08);
+            border-radius: 6px;
+        }
+        .btn-edit {
+            color: var(--secondary-color);
+        }
+        .btn-edit:hover {
+            background: rgba(212, 160, 23, 0.08);
+            border-radius: 6px;
+        }
+        #areaScreen,
+        #reliefScreen {
+            display: none;
+        }
+        .area-cards {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 30px 4%;
+        }
+        .area-card {
+            background: var(--card-bg);
+            padding: 30px 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            transition: all var(--transition);
+            border: 2px solid transparent;
+            min-width: 150px;
+        }
+        .area-card:hover {
+            border-color: var(--secondary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .area-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            display: block;
+        }
+        .back-btn {
+            margin: 20px 4%;
+            padding: 10px 20px;
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all var(--transition);
+        }
+        .back-btn:hover {
+            opacity: 0.9;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px);
+            animation: fadeIn 0.25s ease;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: zoomIn 0.3s ease;
+        }
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 32px;
+            color: #fff;
+            font-size: 38px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color var(--transition);
+            z-index: 1001;
+        }
+        .close-modal:hover {
+            color: var(--secondary-color);
+        }
+        .edit-modal-overlay {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(3px);
+            animation: fadeIn 0.25s ease;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        .edit-modal-content {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px 18px;
+            width: 100%;
+            max-width: 650px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            animation: slideUp 0.3s ease;
+            position: relative;
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .close-edit-modal {
+            position: sticky;
+            top: 0;
+            float: left;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color var(--transition);
+            z-index: 10;
+            background: var(--card-bg);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .close-edit-modal:hover {
+            color: var(--danger);
+        }
+        .edit-modal-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 14px;
+            font-size: 1.1rem;
+            padding-right: 4px;
+        }
+        .edit-modal-content .form-grid {
+            gap: 10px;
+        }
+        .edit-modal-content .btn-submit {
+            padding: 11px;
+            font-size: 0.95rem;
+        }
+        @media print {
+            body {
+                background: #fff !important;
+                color: #000 !important;
+                font-size: 12px;
+            }
+            header,
+            .dashboard,
+            .form-panel,
+            .controls-panel,
+            .export-btns,
+            .action-btns,
+            .btn-icon,
+            .btn-submit,
+            .header-actions,
+            #imageModal,
+            .edit-modal-overlay,
+            .modal,
+            #areaScreen,
+            #reliefScreen,
+            .back-btn,
+            #printTitle {
+                display: none !important;
+            }
+            .table-container {
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                overflow: visible !important;
+                background: #fff !important;
+            }
+            table {
+                min-width: auto !important;
+                font-size: 11px !important;
+                border: 1px solid #000 !important;
+            }
+            th {
+                background: #005a36 !important;
+                color: #fff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            th,
+            td {
+                padding: 6px 8px !important;
+                border: 1px solid #ccc !important;
+                color: #000 !important;
+            }
+            .badge {
+                border: 1px solid #999 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .container {
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            @page {
+                margin: 1cm;
+                size: A4 landscape;
+            }
+        }
+        @media (max-width: 768px) {
+            header {
+                padding: 8px 3%;
+                gap: 6px;
+            }
+            .logo-img {
+                width: 42px;
+                height: 42px;
+            }
+            .header-title h1 {
+                font-size: 1rem;
+            }
+            .header-title p {
+                font-size: 0.7rem;
+            }
+            .date-span {
+                font-size: 0.68rem;
+            }
+            .header-actions button {
+                width: 34px;
+                height: 34px;
+                font-size: 0.85rem;
+            }
+            .btn-nav {
+                padding: 0 12px !important;
+                font-size: 0.75rem !important;
+            }
+            .header-actions {
+                flex: 1 1 100%;
+                flex-wrap: wrap;
+            }
+            #btnExportData,
+            #btnImportData {
+                order: 5;
+                flex: 1 1 42%;
+                height: 36px;
+                font-size: 0.78rem !important;
+            }
+            body {
+                overflow-x: hidden;
+            }
+            .dashboard {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                padding: 14px 3%;
+            }
+            .stat-card {
+                padding: 12px 14px;
+                gap: 8px;
+                border-radius: 10px;
+            }
+            .stat-icon {
+                font-size: 1.5rem;
+            }
+            .stat-info h3 {
+                font-size: 1.2rem;
+            }
+            .stat-info p {
+                font-size: 0.7rem;
+            }
+            .container {
+                padding: 0 3%;
+                margin-bottom: 16px;
+            }
+            .form-panel {
+                padding: 16px 12px;
+                border-radius: 10px;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .checkbox-list {
+                gap: 6px 10px;
+            }
+            .checkbox-item {
+                font-size: 0.78rem;
+                padding: 3px 6px;
+            }
+            .btn-submit {
+                font-size: 0.9rem;
+                padding: 11px;
+            }
+            .controls-panel {
+                gap: 8px;
+            }
+            .search-box {
+                flex: 1 1 100%;
+                min-width: auto;
+            }
+            .filter-box {
+                flex: 1 1 45%;
+                min-width: 120px;
+            }
+            .export-btns {
+                flex: 1 1 100%;
+                justify-content: flex-start;
+                gap: 4px;
+            }
+            .btn-export {
+                font-size: 0.72rem;
+                padding: 7px 10px;
+                gap: 4px;
+            }
+            .table-container {
+                border-radius: 10px;
+            }
+            table,
+            thead,
+            tbody,
+            th,
+            td,
+            tr {
+                display: block;
+            }
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+            tr {
+                border: 1px solid var(--border-color);
+                margin-bottom: 12px;
+                border-radius: 10px;
+                padding: 10px 12px;
+                background: var(--card-bg);
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+            }
+            td {
+                border: none;
+                padding: 7px 8px;
+                text-align: left;
+                border-bottom: 1px solid var(--border-color);
+                font-size: 0.8rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+            td:last-child {
+                border-bottom: none;
+                text-align: center;
+                justify-content: center;
+            }
+            td:before {
+                content: attr(data-label);
+                font-weight: 700;
+                color: var(--primary-color);
+                font-size: 0.72rem;
+                flex-shrink: 0;
+                min-width: 70px;
+            }
+            .action-btns {
+                justify-content: center;
+                margin-top: 4px;
+                gap: 8px;
+            }
+            .badge {
+                font-size: 0.65rem;
+                padding: 2px 7px;
+            }
+            .edit-modal-content {
+                max-width: 95%;
+                padding: 14px 10px;
+                max-height: 90vh;
+                border-radius: 10px;
+            }
+            .edit-modal-content h2 {
+                font-size: 1rem;
+            }
+            .close-edit-modal {
+                font-size: 24px;
+                width: 30px;
+                height: 30px;
+            }
+            .area-card {
+                padding: 20px 25px;
+                font-size: 1.1rem;
+                min-width: 120px;
+            }
+            .area-card i {
+                font-size: 2rem;
+            }
+        }
+        @media (max-width: 400px) {
+            .dashboard {
+                gap: 8px;
+                padding: 10px 2%;
+            }
+            .stat-card {
+                padding: 10px;
+                gap: 6px;
+            }
+            .stat-icon {
+                font-size: 1.3rem;
+            }
+            .stat-info h3 {
+                font-size: 1.1rem;
+            }
+            .stat-info p {
+                font-size: 0.65rem;
+            }
+            .checkbox-item {
+                font-size: 0.72rem;
+            }
+            td {
+                font-size: 0.73rem;
+                padding: 5px 6px;
+            }
+            td:before {
+                font-size: 0.68rem;
+                min-width: 55px;
+            }
+            .btn-export {
+                font-size: 0.68rem;
+                padding: 6px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header>
+        <div class="logo-container" id="logoContainer" title="العودة للرئيسية">
+            <img src="1.jpg" alt="شعار لجنة زكاة الكوم الطويل" class="logo-img" id="logoImage" title="اضغط لتكبير الشعار">
+            <div class="header-title">
+                <h1>لجنة زكاة الكوم الطويل</h1>
+                <p>لوحة التحكم الذكية <span id="currentDate" class="date-span"></span></p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="btn-nav" id="btnAreas" title="عرض المناطق"><i class="fas fa-map-marker-alt"></i> المناطق</button>
+            <button class="btn-nav" id="btnRelief" title="هيئة الإغاثة"><i class="fas fa-hand-holding-heart"></i> هيئة الإغاثة</button>
+            <button id="darkModeToggle" title="تبديل الوضع الليلي"><i class="fas fa-moon"></i></button>
+            <button id="refreshBtn" title="تحديث البيانات"><i class="fas fa-sync-alt"></i></button>
+            <button class="btn-nav" id="btnExportData" title="تنزيل نسخة احتياطية من كل البيانات"><i class="fas fa-download"></i> تصدير البيانات</button>
+            <button class="btn-nav" id="btnImportData" title="استعادة البيانات من ملف نسخة احتياطية"><i class="fas fa-upload"></i> استيراد البيانات</button>
+            <input type="file" id="importDataFile" accept=".json" style="display:none" />
+
+        </div>
+    </header>
+
+    <!-- ==================== IMAGE MODAL ==================== -->
+    <div id="imageModal" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="expandedImg" alt="صورة مكبرة">
+    </div>
+
+    <!-- ==================== EDIT MODAL (للحالات العادية) ==================== -->
+    <div id="editModal" class="edit-modal-overlay">
+        <div class="edit-modal-content">
+            <span class="close-edit-modal" id="closeEditModalBtn">&times;</span>
+            <h2><i class="fas fa-edit"></i> تعديل بيانات الحالة</h2>
+            <form id="editForm" class="form-grid">
+                <input type="hidden" id="editCaseId">
+                <div class="input-group"><label>الاسم الرباعي الكامل</label><input type="text" id="editFullName" required></div>
+                <div class="input-group"><label>اسم الزوج (اختياري)</label><input type="text" id="editHusbandName"></div>
+                <div class="input-group"><label>الرقم القومي (14 رقم)</label><input type="text" id="editNationalId" required pattern="[0-9]{14}" maxlength="14"></div>
+                <div class="input-group"><label>رقم الهاتف</label><input type="tel" id="editPhone" required></div>
+                <div class="input-group"><label>عدد الأولاد</label><input type="number" id="editChildrenCount" min="0" value="0" required></div>
+                <div class="input-group">
+                    <label>الحالة الاجتماعية</label>
+                    <select id="editSocialStatus" required>
+                        <option value="أرملة">أرملة</option><option value="مطلقة">مطلقة</option><option value="متزوج/ة">متزوج/ة</option><option value="كبير في السن">كبير في السن</option><option value="لا يعمل">لا يعمل</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>المنطقة (اختياري)</label>
+                    <select id="editArea">
+                        <option value="">-- بدون منطقة --</option><option value="أشرف (البحري)">أشرف (البحري)</option><option value="عصام (أبو بكر)">عصام (أبو بكر)</option><option value="حسام (بيت المال)">حسام (بيت المال)</option>
+                    </select>
+                </div>
+                <div class="checkbox-group-full">
+                    <label>نوع الدعم المستحق</label>
+                    <div class="checkbox-list" id="editCheckboxList">
+                        <label class="checkbox-item"><input type="checkbox" class="edit-support-checkbox" value="كرتونة بنك الطعام"> كرتونة بنك الطعام</label>
+                        <label class="checkbox-item"><input type="checkbox" class="edit-support-checkbox" value="علاج شهري"> علاج شهري</label>
+                        <label class="checkbox-item"><input type="checkbox" class="edit-support-checkbox" value="كفالة نقدية"> كفالة نقدية</label>
+                        <label class="checkbox-item"><input type="checkbox" class="edit-support-checkbox" value="مساعدة زواج أيتام"> مساعدة زواج أيتام</label>
+                        <label class="checkbox-item"><input type="checkbox" class="edit-support-checkbox" value="وصلات مياه"> وصلات مياه</label>
+                        <label class="checkbox-item"><input type="checkbox" class="edit-support-checkbox" value="مساعدات أخرى"> مساعدات أخرى (مال - لحوم...)</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit"><i class="fas fa-save"></i> حفظ التعديلات</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== EDIT MODAL (لهيئة الإغاثة) ==================== -->
+    <div id="editReliefModal" class="edit-modal-overlay">
+        <div class="edit-modal-content">
+            <span class="close-edit-modal" id="closeEditReliefModalBtn">&times;</span>
+            <h2><i class="fas fa-edit"></i> تعديل بيانات هيئة الإغاثة</h2>
+            <form id="editReliefForm" class="form-grid">
+                <input type="hidden" id="editReliefId">
+                <div class="input-group"><label>اسم المُعيل</label><input type="text" id="editReliefGuardian" required></div>
+                <div class="input-group"><label>اسم الأب المتوفى</label><input type="text" id="editReliefFather" required></div>
+                <div class="input-group"><label>الرقم القومي (14 رقم)</label><input type="text" id="editReliefNationalId" required pattern="[0-9]{14}" maxlength="14"></div>
+                <div class="input-group"><label>رقم الهاتف (1) *</label><input type="tel" id="editReliefPhone1" required pattern="[0-9]{11}" maxlength="11"></div>
+                <div class="input-group"><label>رقم الهاتف (2) اختياري</label><input type="tel" id="editReliefPhone2" pattern="[0-9]{11}" maxlength="11"></div>
+                <div class="input-group"><label>عدد الأولاد</label><input type="number" id="editReliefChildren" min="0" value="0" required></div>
+                <div class="input-group"><label>العنوان</label><input type="text" id="editReliefAddress"></div>
+                <button type="submit" class="btn-submit"><i class="fas fa-save"></i> حفظ التعديلات</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN SCREEN ==================== -->
+    <div id="mainScreen">
+        <div class="dashboard">
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-info"><h3 id="totalCases">0</h3><p>إجمالي الحالات</p></div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-box-open"></i></div><div class="stat-info"><h3 id="totalBoxes">0</h3><p>كراتين الطعام</p></div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-pills"></i></div><div class="stat-info"><h3 id="totalMedical">0</h3><p>مستحقي العلاج</p></div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-child"></i></div><div class="stat-info"><h3 id="totalChildren">0</h3><p>إجمالي الأولاد</p></div></div>
+        </div>
+
+        <div class="container">
+            <div class="form-panel">
+                <h2 class="section-title"><i class="fas fa-user-plus"></i> تسجيل حالة جديدة</h2>
+                <form id="addCaseForm" class="form-grid">
+                    <div class="input-group"><label>الاسم الرباعي الكامل</label><input type="text" id="fullName" required></div>
+                    <div class="input-group"><label>اسم الزوج (اختياري)</label><input type="text" id="husbandName"></div>
+                    <div class="input-group"><label>الرقم القومي (14 رقم)</label><input type="text" id="nationalId" required pattern="[0-9]{14}" maxlength="14"></div>
+                    <div class="input-group"><label>رقم الهاتف</label><input type="tel" id="phone" required></div>
+                    <div class="input-group"><label>عدد الأولاد</label><input type="number" id="childrenCount" min="0" value="0" required></div>
+                    <div class="input-group"><label>الحالة الاجتماعية</label><select id="socialStatus" required><option value="أرملة">أرملة</option><option value="مطلقة">مطلقة</option><option value="متزوج/ة">متزوج/ة</option><option value="كبير في السن">كبير في السن</option><option value="لا يعمل">لا يعمل</option></select></div>
+                    <div class="input-group"><label>المنطقة (اختياري)</label><select id="area"><option value="">-- بدون منطقة --</option><option value="أشرف (البحري)">أشرف (البحري)</option><option value="عصام (أبو بكر)">عصام (أبو بكر)</option><option value="حسام (بيت المال)">حسام (بيت المال)</option></select></div>
+                    <div class="checkbox-group-full">
+                        <label>نوع الدعم المستحق</label>
+                        <div class="checkbox-list">
+                            <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="كرتونة بنك الطعام"> كرتونة بنك الطعام</label>
+                            <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="علاج شهري"> علاج شهري</label>
+                            <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="كفالة نقدية"> كفالة نقدية</label>
+                            <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="مساعدة زواج أيتام"> مساعدة زواج أيتام</label>
+                            <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="وصلات مياه"> وصلات مياه</label>
+                            <label class="checkbox-item"><input type="checkbox" class="support-checkbox" value="مساعدات أخرى"> مساعدات أخرى (مال - لحوم...)</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit"><i class="fas fa-save"></i> حفظ وتسجيل الحالة</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="controls-panel">
+                <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="بحث بالاسم أو الرقم القومي..."></div>
+                <div class="filter-box"><select id="filterSupport"><option value="الكل">عرض كل أنواع الدعم</option><option value="كرتونة بنك الطعام">كرتونة بنك الطعام</option><option value="علاج شهري">علاج شهري</option><option value="كفالة نقدية">كفالة نقدية</option><option value="مساعدة زواج أيتام">مساعدة زواج أيتام</option><option value="وصلات مياه">وصلات مياه</option><option value="مساعدات أخرى">مساعدات أخرى</option></select></div>
+                <div class="filter-box"><select id="filterArea"><option value="الكل">كل المناطق</option><option value="أشرف (البحري)">أشرف (البحري)</option><option value="عصام (أبو بكر)">عصام (أبو بكر)</option><option value="حسام (بيت المال)">حسام (بيت المال)</option><option value="بدون">بدون منطقة</option></select></div>
+                <div class="export-btns">
+                    <button class="btn-export pdf-btn" id="exportPDFBtn"><i class="fas fa-file-pdf"></i> PDF</button>
+                    <button class="btn-export excel-btn" id="exportExcelBtn"><i class="fas fa-file-excel"></i> Excel</button>
+                    <button class="btn-export word-btn" id="exportWordBtn"><i class="fas fa-file-word"></i> Word</button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>م</th><th>الاسم</th><th>اسم الزوج</th><th>الرقم القومي</th><th>الهاتف</th><th>الحالة</th><th>الأولاد</th><th>المنطقة</th><th>نوع الدعم</th><th>إجراءات</th></tr></thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== AREA SCREEN ==================== -->
+    <div id="areaScreen">
+        <button class="back-btn" id="backToMainBtn"><i class="fas fa-arrow-right"></i> العودة للرئيسية</button>
+        <h2 style="text-align:center;color:var(--primary-color);margin-top:10px;">اختر المنطقة لعرض الحالات</h2>
+        <div class="area-cards">
+            <div class="area-card" data-area="أشرف (البحري)"><i class="fas fa-user"></i> أشرف (البحري)</div>
+            <div class="area-card" data-area="عصام (أبو بكر)"><i class="fas fa-user"></i> عصام (أبو بكر)</div>
+            <div class="area-card" data-area="حسام (بيت المال)"><i class="fas fa-user"></i> حسام (بيت المال)</div>
+        </div>
+        <div class="container" id="areaTableContainer" style="display:none;">
+            <h3 id="areaTableTitle" style="color:var(--primary-color);margin-bottom:10px;"></h3>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>م</th><th>الاسم</th><th>اسم الزوج</th><th>الرقم القومي</th><th>الهاتف</th><th>الحالة</th><th>الأولاد</th><th>نوع الدعم</th></tr></thead>
+                    <tbody id="areaTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== RELIEF SCREEN ==================== -->
+    <div id="reliefScreen">
+        <button class="back-btn" id="backToMainFromReliefBtn"><i class="fas fa-arrow-right"></i> العودة للرئيسية</button>
+        <div class="container">
+            <div class="form-panel">
+                <h2 class="section-title"><i class="fas fa-hand-holding-heart"></i> تسجيل حالة هيئة إغاثة جديدة</h2>
+                <form id="addReliefForm" class="form-grid">
+                    <div class="input-group"><label>اسم المُعيل</label><input type="text" id="reliefGuardian" required></div>
+                    <div class="input-group"><label>اسم الأب المتوفى</label><input type="text" id="reliefFather" required></div>
+                    <div class="input-group"><label>الرقم القومي (14 رقم)</label><input type="text" id="reliefNationalId" required pattern="[0-9]{14}" maxlength="14"></div>
+                    <div class="input-group"><label>رقم الهاتف (1) *</label><input type="tel" id="reliefPhone1" required pattern="[0-9]{11}" maxlength="11"></div>
+                    <div class="input-group"><label>رقم الهاتف (2) اختياري</label><input type="tel" id="reliefPhone2" pattern="[0-9]{11}" maxlength="11"></div>
+                    <div class="input-group"><label>عدد الأولاد</label><input type="number" id="reliefChildren" min="0" value="0" required></div>
+                    <div class="input-group"><label>العنوان</label><input type="text" id="reliefAddress"></div>
+                    <button type="submit" class="btn-submit"><i class="fas fa-save"></i> حفظ وتسجيل الحالة</button>
+                </form>
+            </div>
+        </div>
+        <div class="container">
+            <div class="controls-panel">
+                <div class="search-box"><i class="fas fa-search"></i><input type="text" id="reliefSearchInput" placeholder="بحث بالاسم أو الرقم القومي..."></div>
+                <div class="export-btns">
+                    <button class="btn-export pdf-btn" id="exportReliefPDFBtn"><i class="fas fa-file-pdf"></i> PDF</button>
+                    <button class="btn-export excel-btn" id="exportReliefExcelBtn"><i class="fas fa-file-excel"></i> Excel</button>
+                    <button class="btn-export word-btn" id="exportReliefWordBtn"><i class="fas fa-file-word"></i> Word</button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>م</th><th>اسم المُعيل</th><th>اسم الأب المتوفى</th><th>الرقم القومي</th><th>هاتف 1</th><th>هاتف 2</th><th>الأولاد</th><th>العنوان</th><th>إجراءات</th></tr></thead>
+                    <tbody id="reliefTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <div style="position:fixed;bottom:0;left:0;width:100%;background:#005a36;color:#fff;text-align:center;padding:6px;font-size:0.75rem;z-index:999;font-family:'Cairo',sans-serif;box-shadow:0 -2px 10px rgba(0,0,0,0.2);">Powered by Ehab Ashraf © 2026</div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, deleteDoc, doc, updateDoc, getDocs, where } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAhs6Qqzu8fzQOzOoZkUOCnNJ-0TWUP8S4",
+            authDomain: "zakat-elkom-eltawel.firebaseapp.com",
+            projectId: "zakat-elkom-eltawel",
+            storageBucket: "zakat-elkom-eltawel.firebasestorage.app",
+            messagingSenderId: "656539119319",
+            appId: "1:656539119319:web:4252e39b592c5d2e4bca92"
+        };
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const casesCollection = collection(db, "cases");
+        const reliefCollection = collection(db, "relief");
+
+        // DOM elements
+        const mainScreen = document.getElementById('mainScreen');
+        const areaScreen = document.getElementById('areaScreen');
+        const reliefScreen = document.getElementById('reliefScreen');
+        const btnAreas = document.getElementById('btnAreas');
+        const btnRelief = document.getElementById('btnRelief');
+        const backToMainBtn = document.getElementById('backToMainBtn');
+        const backToMainFromReliefBtn = document.getElementById('backToMainFromReliefBtn');
+        const logoContainer = document.getElementById('logoContainer');
+        const imageModal = document.getElementById("imageModal");
+        const logoImg = document.getElementById("logoImage");
+        const modalImg = document.getElementById("expandedImg");
+        const closeImageModal = document.getElementsByClassName("close-modal")[0];
+        const darkModeBtn = document.getElementById('darkModeToggle');
+        const refreshBtn = document.getElementById('refreshBtn');
+
+        const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('currentDate').innerText = new Date().toLocaleDateString('ar-EG', dateOptions);
+
+        let allCases = [];
+        let allRelief = [];
+        let currentFilteredData = [];
+        let currentReliefFiltered = [];
+
+        // Navigation
+        function showMain() { mainScreen.style.display = 'block';
+            areaScreen.style.display = 'none';
+            reliefScreen.style.display = 'none'; }
+        btnAreas.addEventListener('click', () => { mainScreen.style.display = 'none';
+            areaScreen.style.display = 'block';
+            reliefScreen.style.display = 'none';
+            document.getElementById('areaTableContainer').style.display = 'none'; });
+        backToMainBtn.addEventListener('click', showMain);
+        btnRelief.addEventListener('click', () => { mainScreen.style.display = 'none';
+            areaScreen.style.display = 'none';
+            reliefScreen.style.display = 'block'; });
+        backToMainFromReliefBtn.addEventListener('click', showMain);
+        logoContainer.addEventListener('click', showMain);
+
+        // Area cards
+        document.querySelectorAll('.area-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const area = card.getAttribute('data-area');
+                document.getElementById('areaTableTitle').innerText = 'حالات منطقة: ' + area;
+                renderAreaTable(area);
+                document.getElementById('areaTableContainer').style.display = 'block';
+            });
+        });
+
+        function renderAreaTable(area) {
+            const filtered = allCases.filter(item => item.area === area);
+            const tbody = document.getElementById('areaTableBody');
+            tbody.innerHTML = '';
+            if (filtered.length === 0) { tbody.innerHTML =
+                    '<tr><td colspan="8" style="text-align:center;padding:30px;">لا توجد حالات</td></tr>'; return; }
+            filtered.forEach((item, i) => {
+                const badgeColors = { 'كرتونة بنك الطعام': 'badge-food', 'علاج شهري': 'badge-medical',
+                    'كفالة نقدية': 'badge-cash', 'مساعدة زواج أيتام': 'badge-orphan', 'وصلات مياه': 'badge-water',
+                    'مساعدات أخرى': 'badge-other' };
+                const badges = (item.supportTypes || []).map(t =>
+                    `<span class="badge ${badgeColors[t]||'badge-other'}">${t}</span>`).join('');
+                const tr = document.createElement('tr');
+                tr.innerHTML =
+                    `<td><span class="row-number">${i+1}</span></td><td>${item.fullName}</td><td>${item.husbandName||'-'}</td><td>${item.nationalId}</td><td>${item.phone}</td><td>${item.socialStatus}</td><td>${item.childrenCount}</td><td><div class="badge-container">${badges}</div></td>`;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Dark mode
+        darkModeBtn.addEventListener('click', () => { document.body.classList.toggle('dark-mode');
+            updateDarkModeBtn(); });
+
+        function updateDarkModeBtn() {
+            if (document.body.classList.contains('dark-mode')) { darkModeBtn.innerHTML =
+                '<i class="fas fa-sun"></i>';
+                darkModeBtn.style.color = '#d4a017'; } else { darkModeBtn.innerHTML =
+                    '<i class="fas fa-moon"></i>';
+                darkModeBtn.style.color = ''; }
+        }
+        refreshBtn.addEventListener('click', () => { refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            setTimeout(() => refreshBtn.innerHTML = '<i class="fas fa-sync-alt"></i>', 800); });
+
+        // Image modal
+        logoImg.onclick = function(e) { e.stopPropagation();
+            imageModal.style.display = "flex";
+            modalImg.src = this.src; };
+        closeImageModal.onclick = () => imageModal.style.display = "none";
+        imageModal.onclick = e => { if (e.target !== modalImg) imageModal.style.display = "none"; };
+
+        // ========== MAIN CASES ==========
+        const form = document.getElementById('addCaseForm');
+        const tableBody = document.getElementById('tableBody');
+        const searchInput = document.getElementById('searchInput');
+        const filterSupport = document.getElementById('filterSupport');
+        const filterArea = document.getElementById('filterArea');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = form.querySelector('.btn-submit');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...';
+            btn.disabled = true;
+            const types = [];
+            document.querySelectorAll('.support-checkbox:checked').forEach(cb => types.push(cb.value));
+            if (types.length === 0) { alert('اختر نوع دعم واحد على الأقل.');
+                btn.innerHTML = '<i class="fas fa-save"></i> حفظ وتسجيل الحالة';
+                btn.disabled = false; return; }
+            const newCase = {
+                fullName: document.getElementById('fullName').value.trim(),
+                husbandName: document.getElementById('husbandName').value.trim(),
+                nationalId: document.getElementById('nationalId').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                childrenCount: Number(document.getElementById('childrenCount').value),
+                socialStatus: document.getElementById('socialStatus').value,
+                area: document.getElementById('area').value,
+                supportTypes: types,
+                timestamp: new Date()
+            };
+            try {
+                const q = query(casesCollection, where("nationalId", "==", newCase.nationalId));
+                if (!(await getDocs(q)).empty) { alert('الرقم القومي مسجل بالفعل.'); } else { await addDoc(
+                        casesCollection, newCase);
+                    form.reset();
+                    document.querySelectorAll('.support-checkbox:checked').forEach(cb => cb.checked =
+                    false);
+                    document.getElementById('fullName').focus(); }
+            } catch (err) { alert('خطأ في الحفظ.'); } finally { btn.innerHTML =
+                    '<i class="fas fa-save"></i> حفظ وتسجيل الحالة';
+                btn.disabled = false; }
+        });
+
+        const qDB = query(casesCollection, orderBy("fullName", "asc"));
+        onSnapshot(qDB, snap => {
+            allCases = [];
+            let boxes = 0,
+                med = 0,
+                childs = 0;
+            snap.forEach(d => {
+                const data = d.data();
+                const types = data.supportTypes || (data.supportType ? [data.supportType] : []);
+                const item = { id: d.id, ...data, supportTypes: types, area: data.area || '',
+                    husbandName: data.husbandName || '' };
+                allCases.push(item);
+                if (types.includes('كرتونة بنك الطعام')) boxes++;
+                if (types.includes('علاج شهري')) med++;
+                childs += (data.childrenCount || 0);
+            });
+            document.getElementById('totalCases').innerText = allCases.length;
+            document.getElementById('totalBoxes').innerText = boxes;
+            document.getElementById('totalMedical').innerText = med;
+            document.getElementById('totalChildren').innerText = childs;
+            filterMainData();
+        });
+
+        searchInput.addEventListener('input', filterMainData);
+        filterSupport.addEventListener('change', filterMainData);
+        filterArea.addEventListener('change', filterMainData);
+
+        function filterMainData() {
+            const sv = searchInput.value.toLowerCase().trim();
+            const fv = filterSupport.value;
+            const av = filterArea.value;
+            currentFilteredData = allCases.filter(item => {
+                const ms = item.fullName.toLowerCase().includes(sv) || item.nationalId.includes(sv);
+                const mf = fv === 'الكل' || (item.supportTypes && item.supportTypes.includes(fv));
+                let ma = true;
+                if (av === 'بدون') ma = !item.area;
+                else if (av !== 'الكل') ma = item.area === av;
+                return ms && mf && ma;
+            });
+            renderMainTable(currentFilteredData);
+        }
+
+        function renderMainTable(data) {
+            tableBody.innerHTML = '';
+            if (data.length === 0) { tableBody.innerHTML =
+                    '<tr><td colspan="10" style="text-align:center;padding:30px;">لا توجد بيانات</td></tr>'; return; }
+            const badgeColors = { 'كرتونة بنك الطعام': 'badge-food', 'علاج شهري': 'badge-medical',
+                'كفالة نقدية': 'badge-cash', 'مساعدة زواج أيتام': 'badge-orphan', 'وصلات مياه': 'badge-water',
+                'مساعدات أخرى': 'badge-other' };
+            data.forEach((item, i) => {
+                const badges = (item.supportTypes || []).map(t =>
+                    `<span class="badge ${badgeColors[t]||'badge-other'}">${t}</span>`).join('');
+                const areaBadge = item.area ? `<span class="badge badge-area">${item.area}</span>` :
+                    '<span style="color:var(--text-light);font-size:0.7rem;">-</span>';
+                const tr = document.createElement('tr');
+                tr.innerHTML =
+                    `<td><span class="row-number">${i+1}</span></td><td>${item.fullName}</td><td>${item.husbandName||'-'}</td><td>${item.nationalId}</td><td>${item.phone}</td><td>${item.socialStatus}</td><td>${item.childrenCount}</td><td>${areaBadge}</td><td><div class="badge-container">${badges}</div></td><td class="action-btns"><button class="btn-icon btn-edit"><i class="fas fa-edit"></i></button><button class="btn-icon btn-delete"><i class="fas fa-trash"></i></button></td>`;
+                tr.querySelector('.btn-edit').addEventListener('click', () => editCase(item.id));
+                tr.querySelector('.btn-delete').addEventListener('click', () => deleteCase(item.id));
+                tableBody.appendChild(tr);
+            });
+        }
+
+        window.deleteCase = async (id) => { if (confirm('حذف الحالة نهائياً؟')) await deleteDoc(doc(db, "cases",
+            id)); };
+        window.editCase = (id) => {
+            const c = allCases.find(x => x.id === id);
+            if (!c) return;
+            document.getElementById('editCaseId').value = c.id;
+            document.getElementById('editFullName').value = c.fullName || '';
+            document.getElementById('editHusbandName').value = c.husbandName || '';
+            document.getElementById('editNationalId').value = c.nationalId || '';
+            document.getElementById('editPhone').value = c.phone || '';
+            document.getElementById('editChildrenCount').value = c.childrenCount || 0;
+            document.getElementById('editSocialStatus').value = c.socialStatus || 'أرملة';
+            document.getElementById('editArea').value = c.area || '';
+            document.querySelectorAll('.edit-support-checkbox').forEach(cb => cb.checked = false);
+            if (c.supportTypes) document.querySelectorAll('.edit-support-checkbox').forEach(cb => { if (c
+                    .supportTypes.includes(cb.value)) cb.checked = true; });
+            document.getElementById('editModal').style.display = 'flex';
+            document.getElementById('editFullName').focus();
+        };
+        document.getElementById('closeEditModalBtn').onclick = () => document.getElementById('editModal').style
+        .display = 'none';
+        document.getElementById('editModal').onclick = e => { if (e.target === document.getElementById('editModal'))
+                document.getElementById('editModal').style.display = 'none'; };
+        document.getElementById('editForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('.btn-submit');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...';
+            btn.disabled = true;
+            const types = [];
+            document.querySelectorAll('.edit-support-checkbox:checked').forEach(cb => types.push(cb.value));
+            if (types.length === 0) { alert('اختر نوع دعم واحد.');
+                btn.innerHTML = '<i class="fas fa-save"></i> حفظ التعديلات';
+                btn.disabled = false; return; }
+            await updateDoc(doc(db, "cases", document.getElementById('editCaseId').value), {
+                fullName: document.getElementById('editFullName').value.trim(),
+                husbandName: document.getElementById('editHusbandName').value.trim(),
+                nationalId: document.getElementById('editNationalId').value.trim(),
+                phone: document.getElementById('editPhone').value.trim(),
+                childrenCount: Number(document.getElementById('editChildrenCount').value),
+                socialStatus: document.getElementById('editSocialStatus').value,
+                area: document.getElementById('editArea').value,
+                supportTypes: types
+            });
+            document.getElementById('editModal').style.display = 'none';
+            btn.innerHTML = '<i class="fas fa-save"></i> حفظ التعديلات';
+            btn.disabled = false;
+        });
+
+        // ========== RELIEF CASES ==========
+        const reliefForm = document.getElementById('addReliefForm');
+        const reliefTableBody = document.getElementById('reliefTableBody');
+        const reliefSearchInput = document.getElementById('reliefSearchInput');
+
+        reliefForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = reliefForm.querySelector('.btn-submit');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...';
+            btn.disabled = true;
+            const newRelief = {
+                guardian: document.getElementById('reliefGuardian').value.trim(),
+                father: document.getElementById('reliefFather').value.trim(),
+                nationalId: document.getElementById('reliefNationalId').value.trim(),
+                phone1: document.getElementById('reliefPhone1').value.trim(),
+                phone2: document.getElementById('reliefPhone2').value.trim(),
+                children: Number(document.getElementById('reliefChildren').value),
+                address: document.getElementById('reliefAddress').value.trim(),
+                timestamp: new Date()
+            };
+            try {
+                const q = query(reliefCollection, where("nationalId", "==", newRelief.nationalId));
+                if (!(await getDocs(q)).empty) { alert('الرقم القومي مسجل بالفعل.'); } else { await addDoc(
+                        reliefCollection, newRelief);
+                    reliefForm.reset();
+                    document.getElementById('reliefGuardian').focus(); }
+            } catch (err) { alert('خطأ في الحفظ.'); } finally { btn.innerHTML =
+                    '<i class="fas fa-save"></i> حفظ وتسجيل الحالة';
+                btn.disabled = false; }
+        });
+
+        const reliefQ = query(reliefCollection, orderBy("guardian", "asc"));
+        onSnapshot(reliefQ, snap => {
+            allRelief = [];
+            snap.forEach(d => allRelief.push({ id: d.id, ...d.data() }));
+            filterReliefData();
+        });
+
+        reliefSearchInput.addEventListener('input', filterReliefData);
+
+        function filterReliefData() {
+            const sv = reliefSearchInput.value.toLowerCase().trim();
+            currentReliefFiltered = allRelief.filter(item => item.guardian.toLowerCase().includes(sv) || item
+                .nationalId.includes(sv));
+            renderReliefTable(currentReliefFiltered);
+        }
+
+        function renderReliefTable(data) {
+            reliefTableBody.innerHTML = '';
+            if (data.length === 0) { reliefTableBody.innerHTML =
+                    '<tr><td colspan="9" style="text-align:center;padding:30px;">لا توجد بيانات</td></tr>'; return; }
+            data.forEach((item, i) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML =
+                    `<td><span class="row-number">${i+1}</span></td><td>${item.guardian}</td><td>${item.father}</td><td>${item.nationalId}</td><td>${item.phone1}</td><td>${item.phone2||'-'}</td><td>${item.children}</td><td>${item.address||'-'}</td><td class="action-btns"><button class="btn-icon btn-edit"><i class="fas fa-edit"></i></button><button class="btn-icon btn-delete"><i class="fas fa-trash"></i></button></td>`;
+                tr.querySelector('.btn-edit').addEventListener('click', () => editRelief(item.id));
+                tr.querySelector('.btn-delete').addEventListener('click', () => deleteRelief(item.id));
+                reliefTableBody.appendChild(tr);
+            });
+        }
+
+        window.deleteRelief = async (id) => { if (confirm('حذف الحالة نهائياً؟')) await deleteDoc(doc(db, "relief",
+            id)); };
+        window.editRelief = (id) => {
+            const c = allRelief.find(x => x.id === id);
+            if (!c) return;
+            document.getElementById('editReliefId').value = c.id;
+            document.getElementById('editReliefGuardian').value = c.guardian || '';
+            document.getElementById('editReliefFather').value = c.father || '';
+            document.getElementById('editReliefNationalId').value = c.nationalId || '';
+            document.getElementById('editReliefPhone1').value = c.phone1 || '';
+            document.getElementById('editReliefPhone2').value = c.phone2 || '';
+            document.getElementById('editReliefChildren').value = c.children || 0;
+            document.getElementById('editReliefAddress').value = c.address || '';
+            document.getElementById('editReliefModal').style.display = 'flex';
+            document.getElementById('editReliefGuardian').focus();
+        };
+        document.getElementById('closeEditReliefModalBtn').onclick = () => document.getElementById('editReliefModal')
+            .style.display = 'none';
+        document.getElementById('editReliefModal').onclick = e => { if (e.target === document.getElementById(
+                'editReliefModal')) document.getElementById('editReliefModal').style.display = 'none'; };
+        document.getElementById('editReliefForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('.btn-submit');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...';
+            btn.disabled = true;
+            await updateDoc(doc(db, "relief", document.getElementById('editReliefId').value), {
+                guardian: document.getElementById('editReliefGuardian').value.trim(),
+                father: document.getElementById('editReliefFather').value.trim(),
+                nationalId: document.getElementById('editReliefNationalId').value.trim(),
+                phone1: document.getElementById('editReliefPhone1').value.trim(),
+                phone2: document.getElementById('editReliefPhone2').value.trim(),
+                children: Number(document.getElementById('editReliefChildren').value),
+                address: document.getElementById('editReliefAddress').value.trim()
+            });
+            document.getElementById('editReliefModal').style.display = 'none';
+            btn.innerHTML = '<i class="fas fa-save"></i> حفظ التعديلات';
+            btn.disabled = false;
+        });
+
+        // ========== EXPORT FUNCTIONS ==========
+        function getExportData() { return currentFilteredData; }
+
+        function getReliefExportData() { return currentReliefFiltered; }
+
+        function buildReportHTML(title, columns, rowsHtml, widths) {
+            const cols = (widths || []).map(w => `<col style="width:${w}">`).join('');
+            return `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="UTF-8"><title>${title}</title><style>
+            @page { size: A4 landscape; margin: 1cm; }
+            body{font-family:'Cairo',Tahoma,sans-serif;direction:rtl;padding:10px;color:#000;}
+            h2{color:#005a36;text-align:center;margin:4px 0;}
+            .date{text-align:center;color:#555;margin:0 0 8px;font-size:12px;}
+            .logo{text-align:center;margin-bottom:6px;}.logo img{width:56px;height:56px;border-radius:50%;}
+            table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:8px;}
+            th,td{border:1px solid #333;padding:6px 5px;font-size:12px;text-align:right;word-wrap:break-word;overflow-wrap:break-word;vertical-align:top;line-height:1.5;}
+            th{background:#005a36;color:#fff;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+            thead{display:table-header-group;}
+            tr{page-break-inside:avoid;}
+            td.num{direction:ltr;unicode-bidi:plaintext;text-align:center;font-family:'Courier New',monospace;font-size:12px;letter-spacing:.3px;mso-number-format:'\\@';}
+            td.c{text-align:center;}
+            </style></head><body><div class="logo"><img src="1.jpg" alt="شعار"></div><h2>${title}</h2><p class="date">تاريخ التصدير: ${new Date().toLocaleDateString('ar-EG',dateOptions)}</p><table><colgroup>${cols}</colgroup><thead><tr>${columns.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rowsHtml}</tbody></table></body></html>`;
+        }
+
+        function exportPDF(data, title, columns, getRow, widths) {
+            if (data.length === 0) { alert('لا توجد بيانات.'); return; }
+            let rows = '';
+            data.forEach((item, i) => rows += `<tr>${getRow(item,i)}</tr>`);
+            const w = window.open('', '_blank', 'width=900,height=600');
+            if (!w) { alert('السماح بالنوافذ المنبثقة.'); return; }
+            w.document.write(buildReportHTML(title, columns, rows, widths));
+            w.document.close();
+            w.focus();
+            w.onload = function() { w.print(); w.close(); };
+        }
+
+        function exportExcel(data, title, columns, getRow, widths) {
+            if (data.length === 0) { alert('لا توجد بيانات.'); return; }
+            let rows = '';
+            data.forEach((item, i) => rows += `<tr>${getRow(item,i)}</tr>`);
+            const blob = new Blob(['\uFEFF' + buildReportHTML(title, columns, rows, widths)], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = title + '.xls';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function exportWord(data, title, columns, getRow, widths) {
+            if (data.length === 0) { alert('لا توجد بيانات.'); return; }
+            let rows = '';
+            data.forEach((item, i) => rows += `<tr>${getRow(item,i)}</tr>`);
+            const blob = new Blob(['\uFEFF' + buildReportHTML(title, columns, rows, widths)], { type: 'application/msword;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = title + '.doc';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Main exports
+        const caseCols = ['م', 'الاسم', 'الرقم القومي', 'الهاتف'];
+        const caseWidths = ['6%', '44%', '25%', '25%'];
+        const caseRow = (item, i) =>
+            `<td class="c">${i+1}</td><td>${item.fullName}</td><td class="num" dir="ltr">${item.nationalId}</td><td class="num" dir="ltr">${item.phone}</td>`;
+        document.getElementById('exportPDFBtn').addEventListener('click', () => exportPDF(getExportData(),
+            'تقرير لجنة زكاة الكوم الطويل', caseCols, caseRow, caseWidths));
+        document.getElementById('exportExcelBtn').addEventListener('click', () => exportExcel(getExportData(),
+            'تقرير_زكاة_الكوم_الطويل', caseCols, caseRow, caseWidths));
+        document.getElementById('exportWordBtn').addEventListener('click', () => exportWord(getExportData(),
+            'تقرير لجنة زكاة الكوم الطويل', caseCols, caseRow, caseWidths));
+
+        // Relief exports
+        const reliefCols = ['م', 'اسم المُعيل', 'اسم الأب المتوفى', 'الرقم القومي', 'هاتف 1', 'الأولاد', 'العنوان'];
+        const reliefWidths = ['5%', '20%', '20%', '17%', '13%', '7%', '18%'];
+        const reliefRow = (item, i) =>
+            `<td class="c">${i+1}</td><td>${item.guardian}</td><td>${item.father}</td><td class="num" dir="ltr">${item.nationalId}</td><td class="num" dir="ltr">${item.phone1}</td><td class="c">${item.children}</td><td>${item.address||'-'}</td>`;
+        document.getElementById('exportReliefPDFBtn').addEventListener('click', () => exportPDF(getReliefExportData(),
+            'تقرير هيئة الإغاثة', reliefCols, reliefRow, reliefWidths));
+        document.getElementById('exportReliefExcelBtn').addEventListener('click', () => exportExcel(
+            getReliefExportData(), 'تقرير_هيئة_الإغاثة', reliefCols, reliefRow, reliefWidths));
+        document.getElementById('exportReliefWordBtn').addEventListener('click', () => exportWord(getReliefExportData(),
+            'تقرير هيئة الإغاثة', reliefCols, reliefRow, reliefWidths));
+
+        window.deleteCase = deleteCase;
+        window.editCase = editCase;
+        window.deleteRelief = deleteRelief;
+        window.editRelief = editRelief;
+    </script>
+
+<!-- ===== Backup: Export / Import (added) ===== -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, getDocs, doc, setDoc, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+const firebaseConfig = {
+            apiKey: "AIzaSyAhs6Qqzu8fzQOzOoZkUOCnNJ-0TWUP8S4",
+            authDomain: "zakat-elkom-eltawel.firebaseapp.com",
+            projectId: "zakat-elkom-eltawel",
+            storageBucket: "zakat-elkom-eltawel.firebasestorage.app",
+            messagingSenderId: "656539119319",
+            appId: "1:656539119319:web:4252e39b592c5d2e4bca92"
+        };
+const backupApp = initializeApp(firebaseConfig, "backupApp");
+const bdb = getFirestore(backupApp);
+function plain(v){
+  if (v && typeof v.toDate === "function") return v.toDate().toISOString();
+  if (Array.isArray(v)) return v.map(plain);
+  if (v && typeof v === "object"){ const o={}; for (const k in v) o[k]=plain(v[k]); return o; }
+  return v;
+}
+async function exportData(){
+  try{
+    const out = { exportedAt: new Date().toISOString(), cases: [], relief: [] };
+    for (const coll of ["cases","relief"]){
+      const snap = await getDocs(collection(bdb, coll));
+      snap.forEach(d => out[coll].push(Object.assign({ id: d.id }, plain(d.data()))));
+    }
+    const blob = new Blob([JSON.stringify(out, null, 2)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "zakat-backup-" + new Date().toISOString().slice(0,10) + ".json";
+    a.click(); URL.revokeObjectURL(a.href);
+    alert("تم تصدير البيانات بنجاح: " + out.cases.length + " حالة و " + out.relief.length + " سجل إغاثة. البيانات الأصلية كما هي لم يتغير فيها شيء.");
+  }catch(e){ alert("حدث خطأ أثناء التصدير: " + e.message); }
+}
+function toFirestoreCase(x){
+  if (x.fullName !== undefined) return x;
+  return { fullName: x.name||"", husbandName: x.spouse||"", nationalId: x.nid||"", phone: x.phone||"",
+    socialStatus: x.status||"", childrenCount: parseInt(x.kids)||0, area: x.area||"",
+    supportTypes: x.support ? String(x.support).split("+").map(s=>s.trim()).filter(Boolean) : [] };
+}
+async function importData(file){
+  try{
+    const data = JSON.parse(await file.text());
+    let casesArr = [], reliefArr = [];
+    if (Array.isArray(data)) casesArr = data;
+    else if (data.collections){ casesArr = data.collections.cases||[]; reliefArr = data.collections.relief||[]; }
+    else { casesArr = data.cases||[]; reliefArr = data.relief||[]; }
+    if (!casesArr.length && !reliefArr.length){ alert("لم يتم العثور على بيانات صالحة في هذا الملف."); return; }
+    if (!confirm("سيتم استيراد " + casesArr.length + " حالة و " + reliefArr.length + " سجل إغاثة. السجلات ذات نفس الرقم سيتم تحديثها، ولن يتم حذف أي سجل موجود غير موجود في الملف. متابعة؟")) return;
+    let n = 0;
+    for (const item of casesArr){
+      const { id, ...rest } = item;
+      const body = toFirestoreCase(rest);
+      if (id) await setDoc(doc(bdb, "cases", String(id)), body, { merge: true }); else await addDoc(collection(bdb, "cases"), body);
+      n++;
+    }
+    for (const item of reliefArr){
+      const { id, ...rest } = item;
+      if (id) await setDoc(doc(bdb, "relief", String(id)), rest, { merge: true }); else await addDoc(collection(bdb, "relief"), rest);
+      n++;
+    }
+    alert("تم استيراد " + n + " سجل بنجاح. ستتم إعادة تحميل الصفحة لعرض البيانات.");
+    location.reload();
+  }catch(e){ alert("حدث خطأ أثناء الاستيراد: " + e.message); }
+}
+document.getElementById("btnExportData").addEventListener("click", exportData);
+const fileInput = document.getElementById("importDataFile");
+document.getElementById("btnImportData").addEventListener("click", () => fileInput.click());
+fileInput.addEventListener("change", e => { if (e.target.files[0]) importData(e.target.files[0]); e.target.value = ""; });
+</script>
+
+</body>
+</html>
